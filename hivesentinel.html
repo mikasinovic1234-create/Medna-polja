@@ -3,432 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medna polja i vrtovi — HiveSentinel</title>
+    <title>HiveSentinel — Detalji projekta</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; }
         body {
             font-family: 'Inter', sans-serif;
             margin: 0;
             background: #050b18;
             color: #f8fafc;
         }
-
-        /* Stilovi za igru Rotirajući krugovi */
-        .game-stage {
-            position: relative;
-            width: 100%;
-            max-width: 420px;
-            aspect-ratio: 9 / 15;
-            margin: 0 auto;
-            border-radius: 1.5rem;
-            background: radial-gradient(circle at 50% 46%, #1e3e6f 0%, #0e2142 42%, #071226 78%, #030812 100%);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-            border: 1px solid rgba(125, 211, 252, 0.25);
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .ambient-glow {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 96%; aspect-ratio: 1 / 1; border-radius: 50%;
-            background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, rgba(14,165,233,0.03) 48%, transparent 72%);
-            pointer-events: none;
-        }
-        .board {
-            position: relative; width: 94%; max-width: 390px; aspect-ratio: 1 / 1;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .ring {
-            position: absolute; top: 50%; left: 50%; border-radius: 50%;
-            border: 1.5px solid rgba(165,205,255,0.28);
-            box-shadow: inset 0 0 18px rgba(100,175,255,0.06);
-            pointer-events: none; will-change: transform;
-        }
-        .num-anchor { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
-        .num-upright { position: absolute; top: 0; left: 0; will-change: transform; }
-        .num-btn {
-            pointer-events: auto; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; color: rgba(248,250,252,0.96);
-            text-shadow: 0 2px 6px rgba(0,0,0,0.9);
-            background: transparent; border: 1.5px solid transparent;
-            cursor: pointer; transition: transform 0.14s ease, box-shadow 0.22s ease, background 0.22s ease;
-            touch-action: manipulation;
-        }
-        .ring-idx-0 .num-btn { width: 22px; height: 22px; font-size: 10px; }
-        .ring-idx-1 .num-btn { width: 25px; height: 25px; font-size: 11px; }
-        .ring-idx-2 .num-btn { width: 28px; height: 28px; font-size: 12px; }
-        .ring-idx-3 .num-btn { width: 30px; height: 30px; font-size: 13px; }
-        .num-btn:active { transform: scale(0.86); }
-        .num-btn.glow {
-            color: #052010;
-            background: radial-gradient(circle, #fef08a 0%, #4ade80 65%, #16a34a 100%);
-            border-color: #fef9c3;
-            box-shadow: 0 0 12px rgba(250,204,21,0.95), 0 0 24px rgba(74,222,128,0.8);
-            text-shadow: none;
-        }
-        .center-circle {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 20%; height: 20%; border-radius: 50%;
-            background: radial-gradient(circle, rgba(44,68,118,0.95) 0%, rgba(22,38,72,0.98) 100%);
-            border: 1.5px solid rgba(165,205,255,0.4);
-            display: flex; align-items: center; justify-content: center;
-            z-index: 20; cursor: pointer; touch-action: manipulation;
-        }
-        .center-circle .one-label {
-            color: #ff2b3d; font-size: 28px; font-weight: 900;
-            text-shadow: 0 0 16px rgba(255,43,61,0.65);
-        }
-        .center-circle.glow {
-            background: radial-gradient(circle, #fef08a 0%, #4ade80 65%, #16a34a 100%);
-            border-color: #fef9c3;
-        }
-        .center-circle.glow .one-label { color: #052010; text-shadow: none; }
-        @keyframes timerPulse {
-            0%, 100% { border-color: rgba(244,63,94,0.45); }
-            50% { border-color: rgba(251,113,133,0.95); box-shadow: 0 0 22px rgba(244,63,94,0.6); }
-        }
-        .timer-finished { animation: timerPulse 0.8s ease-in-out infinite; }
     </style>
 </head>
 <body class="min-h-screen">
 
-    <!-- Zaglavlje -->
+    <!-- Zaglavlje s povratkom na početnu -->
     <header class="bg-slate-900/90 border-b border-sky-400/20 sticky top-0 z-50 backdrop-blur-md">
         <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <div>
-                <h1 class="text-lg sm:text-xl font-black text-amber-300 leading-tight">Medna polja i vrtovi</h1>
-                <p class="text-xs text-sky-200/80">HiveSentinel • Pčelarstvo • Vrt • Izazovi</p>
-            </div>
+            <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 font-bold text-xs sm:text-sm transition">
+                ← Povratak
+            </a>
+            <span class="text-sm sm:text-base font-black text-amber-300">HiveSentinel</span>
             <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
-               class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-lg transition shrink-0">
-                YouTube kanal ▶
+               class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition shrink-0">
+                YouTube ▶
             </a>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-8 space-y-12">
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-10">
 
-        <!-- 1. SEKCIJA: HiveSentinel (glavni projekt) -->
-        <section id="hivesentinel" class="rounded-3xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-sky-950/60 border border-amber-300/35 p-6 sm:p-8 shadow-2xl space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
-                        Glavni istraživački projekt
-                    </span>
-                    <h2 class="text-3xl font-black text-white tracking-tight">HiveSentinel</h2>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">
-                    U razvoju • Prototip 2026./2027.
-                </span>
-            </div>
-
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-                <strong class="text-amber-200">HiveSentinel</strong> je pametni Edge-AI sustav za kontinuirani nadzor košnica i rano predviđanje rojenja. Razvijen je na prilagođenoj tiskanoj pločici (PCB) s više senzora koji prate stanje pčelinje zajednice u stvarnom vremenu bez potrebe za stalnim otvaranjem košnice.
+        <!-- Uvod -->
+        <section class="space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                Istraživački projekt • Medna polja i vrtovi
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                HiveSentinel — Pametni Edge-AI sustav za nadzor košnica
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                HiveSentinel je sustav namijenjen pčelarima koji omogućuje kontinuirano praćenje pčelinjih zajednica u stvarnom vremenu bez potrebe za čestim otvaranjem košnice. Glavni cilj projekta je <strong class="text-amber-200">rano predviđanje rojenja</strong> kombinacijom više senzora i lokalne obrade podataka (Edge-AI).
             </p>
+        </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
-                    <div class="text-amber-300 font-bold text-sm">⚖️ Težina i unos</div>
-                    <p class="text-xs text-sky-100/80 mt-1">Precizno praćenje unosa nektara i naglih padova težine pri rojenju.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
-                    <div class="text-amber-300 font-bold text-sm">🌡️ Klima u košnici</div>
-                    <p class="text-xs text-sky-100/80 mt-1">Senzori temperature i vlage za nadzor legla i zimskog klupka.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
-                    <div class="text-amber-300 font-bold text-sm">🔊 Zvuk i vibracije</div>
-                    <p class="text-xs text-sky-100/80 mt-1">Akustična i vibracijska analiza ponašanja pčela za rano upozorenje.</p>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
-                    <div class="text-amber-300 font-bold text-sm">☀️ Autonomno napajanje</div>
-                    <p class="text-xs text-sky-100/80 mt-1">Solarno punjenje i baterijski sustav prilagođen radu na terenu.</p>
-                </div>
+        <!-- Tehničke značajke -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
+                <h2 class="text-lg font-bold text-amber-300">⚖️ Mjerenje težine</h2>
+                <p class="text-sm text-sky-100/80">Četiri mjerne ćelije i precizno pojačalo prate dnevni unos nektara, potrošnju hrane i nagle promjene težine koje upućuju na izlazak roja.</p>
             </div>
-
-            <div class="flex flex-wrap gap-3 pt-2">
-                <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
-                   class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
-                    Prati razvoj na YouTubeu →
-                </a>
-                <a href="#natjecaji"
-                   class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition">
-                    EU fondovi i natječaji
-                </a>
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
+                <h2 class="text-lg font-bold text-amber-300">🌡️ Temperatura i vlaga</h2>
+                <p class="text-sm text-sky-100/80">Senzori unutar i izvan košnice nadziru temperaturu legla, stabilnost zimskog klupka i vanjske vremenske uvjete.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
+                <h2 class="text-lg font-bold text-amber-300">🔊 Akustika i vibracije</h2>
+                <p class="text-sm text-sky-100/80">Mikrofon i senzor vibracija hvataju promjene frekvencije zujanja pčela koje se javljaju danima prije samog rojenja.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
+                <h2 class="text-lg font-bold text-amber-300">☀️ Autonomno napajanje</h2>
+                <p class="text-sm text-sky-100/80">Solarno punjenje i baterijsko napajanje prilagođeno radu na terenu uz minimalnu potrošnju energije.</p>
             </div>
         </section>
 
-        <!-- 2. SEKCIJA: Rotirajući krugovi -->
-        <section id="izazov" class="space-y-4">
-            <div class="text-center">
-                <h2 class="text-2xl font-extrabold text-white">Izazov: Rotirajući krugovi (1–57)</h2>
-                <p class="text-sm text-sky-200/80 mt-1">Dodirujte brojeve redom od 1 do 57 prije nego što istekne vrijeme!</p>
-            </div>
-
-            <div class="game-stage">
-                <div class="ambient-glow"></div>
-
-                <!-- Gornji tajmer -->
-                <div id="timerPanel" class="absolute top-4 left-1/2 -translate-x-1/2 z-30 w-[90%] rounded-2xl bg-slate-950/80 border border-sky-300/25 px-3.5 py-2">
-                    <div class="flex items-center justify-center gap-1.5 mb-1.5">
-                        <button type="button" data-seconds="10" class="duration-btn px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-sky-100">10 s</button>
-                        <button type="button" data-seconds="15" class="duration-btn px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/60 text-[11px] font-extrabold text-amber-200">15 s</button>
-                        <button type="button" data-seconds="20" class="duration-btn px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-sky-100">20 s</button>
-                    </div>
-                    <div class="flex items-center justify-between gap-2">
-                        <div id="timerDisplay" class="text-2xl font-black tabular-nums text-white">15.0 <span class="text-sm text-sky-200">s</span></div>
-                        <div class="flex gap-1.5">
-                            <button id="timerStartBtn" type="button" class="px-3 py-1 rounded-lg bg-emerald-400 text-slate-950 font-extrabold text-xs">Start</button>
-                            <button id="timerResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 text-white font-bold text-xs">Reset</button>
-                        </div>
-                    </div>
-                    <div class="mt-1.5 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                        <div id="timerProgress" class="h-full w-full bg-gradient-to-r from-emerald-400 via-amber-300 to-sky-400"></div>
-                    </div>
-                </div>
-
-                <!-- Ploča s 4 kruga -->
-                <div id="board" class="board mt-6">
-                    <div id="ringsLayer" class="relative w-full h-full"></div>
-                    <button id="centerOne" type="button" class="center-circle" aria-label="Broj 1">
-                        <span class="one-label">1</span>
-                    </button>
-                </div>
-
-                <!-- Donje kontrole -->
-                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 w-[92%] rounded-2xl bg-slate-950/80 border border-sky-300/20 p-2.5 space-y-2">
-                    <div class="flex gap-2">
-                        <button id="playPauseBtn" type="button" class="flex-1 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">PAUZA</button>
-                        <button id="resetGlowBtn" type="button" class="flex-1 py-1.5 rounded-xl bg-white/10 text-white font-bold text-xs">Resetiraj sjaj</button>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" data-preset="slow" class="preset-btn py-1 rounded-lg bg-white/5 text-[11px] font-semibold text-sky-100">Sporo</button>
-                        <button type="button" data-preset="medium" class="preset-btn py-1 rounded-lg bg-sky-500/35 border border-sky-300/45 text-[11px] font-bold text-white">Srednje</button>
-                        <button type="button" data-preset="fast" class="preset-btn py-1 rounded-lg bg-white/5 text-[11px] font-semibold text-sky-100">Brzo</button>
-                    </div>
+        <!-- Nacrt matične ploče (PCB) -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-extrabold text-white">Nacrt matične ploče (PCB)</h2>
+            <p class="text-sm text-sky-200/80">
+                Vlastiti dizajn dvoslojne tiskane pločice izrađen u EasyEDA Pro, koji objedinjuje mikrokontroler, senzore i sustav napajanja na jednoj kompaktnoj ploči.
+            </p>
+            <div class="rounded-2xl overflow-hidden bg-slate-900 border border-amber-300/30 p-3 text-center">
+                <img src="pcb-nacrt.jpg" alt="Nacrt matične ploče HiveSentinel"
+                     class="w-full rounded-xl object-contain max-h-[500px] mx-auto"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none;" class="py-12 px-4 text-sm text-sky-200/70">
+                    Ovdje će se prikazati nacrt matične ploče čim u GitHub prenesete sliku pod imenom <strong class="text-amber-300">pcb-nacrt.jpg</strong>.
                 </div>
             </div>
         </section>
 
-        <!-- 3. SEKCIJA: EU fondovi i natječaji -->
-        <section id="natjecaji" class="space-y-4">
-            <div>
-                <h2 class="text-2xl font-extrabold text-amber-300">EU fondovi i natječaji</h2>
-                <p class="text-sm text-sky-200/80">Izravne poveznice na službene portale s aktualnim natječajima za poljoprivredu, pčelarstvo i inovacije.</p>
+        <!-- Galerija fotografija -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-extrabold text-white">Fotografije iz radionice i s pčelinjaka</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl overflow-hidden bg-slate-900 border border-sky-400/20 p-3 text-center">
+                    <img src="slika1.jpg" alt="HiveSentinel fotografija 1"
+                         class="w-full h-64 object-cover rounded-xl"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div style="display:none;" class="py-16 text-xs text-sky-200/60">
+                        Mjesto za sliku: <strong class="text-amber-300">slika1.jpg</strong>
+                    </div>
+                </div>
+                <div class="rounded-2xl overflow-hidden bg-slate-900 border border-sky-400/20 p-3 text-center">
+                    <img src="slika2.jpg" alt="HiveSentinel fotografija 2"
+                         class="w-full h-64 object-cover rounded-xl"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div style="display:none;" class="py-16 text-xs text-sky-200/60">
+                        Mjesto za sliku: <strong class="text-amber-300">slika2.jpg</strong>
+                    </div>
+                </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                <a href="https://www.apprrr.hr/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                    <h3 class="font-bold text-white">APPRRR</h3>
-                    <p class="text-xs text-sky-200/75 mt-1">Potpore u poljoprivredi, pčelarstvu i ruralnom razvoju</p>
-                </a>
-                <a href="https://hamagbicro.hr/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                    <h3 class="font-bold text-white">HAMAG-BICRO</h3>
-                    <p class="text-xs text-sky-200/75 mt-1">Natječaji za inovacije, digitalizaciju i male poduzetnike</p>
-                </a>
-                <a href="https://eufondovi.gov.hr/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                    <h3 class="font-bold text-white">EU fondovi (gov.hr)</h3>
-                    <p class="text-xs text-sky-200/75 mt-1">Središnji državni portal za otvorene EU pozive</p>
-                </a>
-                <a href="https://lag-frankopan.hr/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                    <h3 class="font-bold text-white">LAG Frankopan</h3>
-                    <p class="text-xs text-sky-200/75 mt-1">Lokalni natječaji za OPG-ove i ruralna područja</p>
-                </a>
-                <a href="https://www.kazup.hr/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                    <h3 class="font-bold text-white">Karlovačka županija</h3>
-                    <p class="text-xs text-sky-200/75 mt-1">Županijski javni pozivi i potpore</p>
-                </a>
-            </div>
-        </section>
-
-        <!-- 4. SEKCIJA: Najnovije vijesti (osvježavanje svakih sat vremena) -->
-        <section id="vijesti" class="space-y-4">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-                <h2 class="text-2xl font-extrabold text-white">Najnovije vijesti</h2>
-                <span id="newsStatus" class="text-xs text-sky-300/80">Učitavanje...</span>
-            </div>
-            <div id="newsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </section>
 
     </main>
 
     <footer class="border-t border-sky-400/15 mt-12 py-6 text-center text-xs text-sky-200/60">
-        © 2026 Medna polja i vrtovi — <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" class="text-amber-300 hover:underline">YouTube @b.m.-ez1xw</a>
+        © 2026 Medna polja i vrtovi — <a href="index.html" class="text-amber-300 hover:underline">Početna stranica</a>
     </footer>
 
-    <script>
-        (function () {
-            'use strict';
-
-            // --- 1. ROTIRAJUĆI KRUGOVI ---
-            const RING_CONFIG = [
-                { count: 14, sizePct: 40, dir: 1, speed: 18 },
-                { count: 14, sizePct: 60, dir: -1, speed: 13 },
-                { count: 14, sizePct: 80, dir: 1, speed: 22 },
-                { count: 14, sizePct: 100, dir: -1, speed: 10 }
-            ];
-            const PRESETS = { slow: [9, 7, 11, 5], medium: [18, 13, 22, 10], fast: [32, 24, 38, 19] };
-            const ringAngles = [0, 0, 0, 0];
-            const ringSpeeds = RING_CONFIG.map(r => r.speed);
-            const ringElements = [], ringUprights = [[], [], [], []];
-            let isPlaying = true, lastTime = null;
-            let selectedDuration = 15, timeRemaining = 15, timerRunning = false, timerFinished = false;
-
-            const board = document.getElementById('board');
-            const ringsLayer = document.getElementById('ringsLayer');
-            const centerOne = document.getElementById('centerOne');
-            const timerPanel = document.getElementById('timerPanel');
-            const timerDisplay = document.getElementById('timerDisplay');
-            const timerProgress = document.getElementById('timerProgress');
-            const timerStartBtn = document.getElementById('timerStartBtn');
-            const timerResetBtn = document.getElementById('timerResetBtn');
-            const durationBtns = document.querySelectorAll('.duration-btn');
-            const playPauseBtn = document.getElementById('playPauseBtn');
-            const resetGlowBtn = document.getElementById('resetGlowBtn');
-            const presetBtns = document.querySelectorAll('.preset-btn');
-
-            function updateTimerUI() {
-                const c = Math.max(0, timeRemaining);
-                timerDisplay.innerHTML = `${c.toFixed(1)} <span class="text-sm text-sky-200">s</span>`;
-                timerProgress.style.width = `${(c / selectedDuration) * 100}%`;
-            }
-            function resetTimer() {
-                timerRunning = false; timerFinished = false; timeRemaining = selectedDuration;
-                timerPanel.classList.remove('timer-finished');
-                timerStartBtn.textContent = 'Start';
-                updateTimerUI();
-            }
-            function shuffle(arr) {
-                const a = arr.slice();
-                for (let i = a.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [a[i], a[j]] = [a[j], a[i]];
-                }
-                return a;
-            }
-            function buildRings() {
-                ringsLayer.innerHTML = ''; ringElements.length = 0;
-                for (let r = 0; r < 4; r++) ringUprights[r] = [];
-                const boardSize = board.clientWidth || 340;
-                const nums = []; for (let i = 2; i <= 57; i++) nums.push(i);
-                const shuffled = shuffle(nums);
-                let cursor = 0;
-                RING_CONFIG.forEach((cfg, rIdx) => {
-                    const ringEl = document.createElement('div');
-                    ringEl.className = `ring ring-idx-${rIdx}`;
-                    ringEl.style.width = `${cfg.sizePct}%`;
-                    ringEl.style.height = `${cfg.sizePct}%`;
-                    ringEl.style.transform = `translate(-50%, -50%) rotate(${ringAngles[rIdx]}deg)`;
-                    const outerR = (cfg.sizePct / 100) * (boardSize / 2);
-                    const innerR = rIdx === 0 ? 0.1 * boardSize : (RING_CONFIG[rIdx - 1].sizePct / 100) * (boardSize / 2);
-                    const midR = (outerR + innerR) / 2;
-                    const step = (Math.PI * 2) / cfg.count;
-                    const offset = (rIdx * Math.PI) / 7;
-                    for (let i = 0; i < cfg.count; i++) {
-                        const val = shuffled[cursor++];
-                        const angle = offset + i * step;
-                        const anchor = document.createElement('div');
-                        anchor.className = 'num-anchor';
-                        anchor.style.transform = `translate(${Math.cos(angle)*midR}px, ${Math.sin(angle)*midR}px)`;
-                        const upright = document.createElement('div');
-                        upright.className = 'num-upright';
-                        upright.style.transform = `translate(-50%, -50%) rotate(${-ringAngles[rIdx]}deg)`;
-                        const btn = document.createElement('button');
-                        btn.type = 'button'; btn.className = 'num-btn'; btn.textContent = String(val);
-                        btn.addEventListener('click', () => btn.classList.toggle('glow'));
-                        upright.appendChild(btn); anchor.appendChild(upright);
-                        ringEl.appendChild(anchor); ringUprights[rIdx].push(upright);
-                    }
-                    ringsLayer.appendChild(ringEl); ringElements.push(ringEl);
-                });
-            }
-            function animate(ts) {
-                if (lastTime === null) lastTime = ts;
-                const dt = (ts - lastTime) / 1000; lastTime = ts;
-                if (isPlaying) {
-                    for (let i = 0; i < 4; i++) {
-                        ringAngles[i] = (ringAngles[i] + RING_CONFIG[i].dir * ringSpeeds[i] * dt) % 360;
-                        if (ringElements[i]) ringElements[i].style.transform = `translate(-50%, -50%) rotate(${ringAngles[i]}deg)`;
-                        ringUprights[i].forEach(u => u.style.transform = `translate(-50%, -50%) rotate(${-ringAngles[i]}deg)`);
-                    }
-                }
-                if (timerRunning && !timerFinished) {
-                    timeRemaining -= dt;
-                    if (timeRemaining <= 0) {
-                        timeRemaining = 0; timerRunning = false; timerFinished = true;
-                        timerPanel.classList.add('timer-finished'); timerStartBtn.textContent = 'Start';
-                    }
-                    updateTimerUI();
-                }
-                requestAnimationFrame(animate);
-            }
-            centerOne.addEventListener('click', () => centerOne.classList.toggle('glow'));
-            playPauseBtn.addEventListener('click', () => { isPlaying = !isPlaying; playPauseBtn.textContent = isPlaying ? 'PAUZA' : 'POKRENI'; });
-            resetGlowBtn.addEventListener('click', () => { centerOne.classList.remove('glow'); document.querySelectorAll('.num-btn.glow').forEach(b => b.classList.remove('glow')); });
-            durationBtns.forEach(b => b.addEventListener('click', () => {
-                selectedDuration = Number(b.dataset.seconds);
-                durationBtns.forEach(x => x.className = 'duration-btn px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold text-sky-100');
-                b.className = 'duration-btn px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/60 text-[11px] font-extrabold text-amber-200';
-                resetTimer();
-            }));
-            timerStartBtn.addEventListener('click', () => {
-                if (timerFinished || timeRemaining <= 0) resetTimer();
-                timerRunning = !timerRunning;
-                timerStartBtn.textContent = timerRunning ? 'Pauza' : 'Start';
-            });
-            timerResetBtn.addEventListener('click', resetTimer);
-            presetBtns.forEach(b => b.addEventListener('click', () => {
-                PRESETS[b.dataset.preset].forEach((v, i) => ringSpeeds[i] = v);
-                presetBtns.forEach(x => x.className = 'preset-btn py-1 rounded-lg bg-white/5 text-[11px] font-semibold text-sky-100');
-                b.className = 'preset-btn py-1 rounded-lg bg-sky-500/35 border border-sky-300/45 text-[11px] font-bold text-white';
-            }));
-
-            // --- 2. AUTOMATSKE VIJESTI (svakih sat vremena) ---
-            const newsGrid = document.getElementById('newsGrid');
-            const newsStatus = document.getElementById('newsStatus');
-            const fallbackNews = [
-                { title: 'Pogledajte nove vijesti na portalu HRT', link: 'https://vijesti.hrt.hr/', source: 'HRT Vijesti' },
-                { title: 'Aktualnosti iz poljoprivrede i sela — Agroklub', link: 'https://www.agroklub.com/', source: 'Agroklub' },
-                { title: 'Tehnologija i znanost — Zimo / Dnevnik.hr', link: 'https://zimo.dnevnik.hr/', source: 'Zimo' },
-                { title: 'Najnovije vijesti iz Hrvatske — HINA', link: 'https://www.hina.hr/', source: 'HINA' }
-            ];
-            async function loadNews() {
-                try {
-                    const rss = encodeURIComponent('https://vijesti.hrt.hr/rss/vijesti');
-                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rss}`);
-                    const data = await res.json();
-                    const items = (data.items || []).slice(0, 6);
-                    if (!items.length) throw new Error('empty');
-                    newsGrid.innerHTML = items.map(it => `
-                        <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                            <div class="text-[11px] text-amber-300 font-semibold">HRT Vijesti</div>
-                            <h3 class="text-sm font-bold text-white mt-1">${it.title}</h3>
-                        </a>`).join('');
-                    newsStatus.textContent = 'Ažurirano: ' + new Date().toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' });
-                } catch {
-                    newsGrid.innerHTML = fallbackNews.map(it => `
-                        <a href="${it.link}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/60 transition block">
-                            <div class="text-[11px] text-amber-300 font-semibold">${it.source}</div>
-                            <h3 class="text-sm font-bold text-white mt-1">${it.title}</h3>
-                        </a>`).join('');
-                    newsStatus.textContent = 'Brze poveznice';
-                }
-            }
-
-            window.addEventListener('load', () => {
-                buildRings(); updateTimerUI(); requestAnimationFrame(animate);
-                loadNews();
-                setInterval(loadNews, 60 * 60 * 1000); // svakih sat vremena
-            });
-            window.addEventListener('resize', () => buildRings());
-        })();
-    </script>
 </body>
 </html>
