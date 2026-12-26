@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Medna polja i vrtovi</title>
+    <title>Medna polja i vrtovi — HiveSentinel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,7 +106,7 @@
         <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
             <div>
                 <h1 class="text-lg sm:text-xl font-black text-amber-300 leading-tight">Medna polja i vrtovi</h1>
-                <p class="text-xs text-sky-200/80">Pčelarstvo • Vrt • Znanost • Izazovi</p>
+                <p class="text-xs text-sky-200/80">HiveSentinel • Pčelarstvo • Vrt • Izazovi</p>
             </div>
             <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
                class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-lg transition shrink-0">
@@ -117,7 +117,56 @@
 
     <main class="max-w-4xl mx-auto px-4 py-8 space-y-12">
 
-        <!-- 1. SEKCIJA: Rotirajući krugovi -->
+        <!-- 1. SEKCIJA: HiveSentinel (glavni projekt) -->
+        <section id="hivesentinel" class="rounded-3xl bg-gradient-to-br from-amber-500/15 via-slate-900 to-sky-950/60 border border-amber-300/35 p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold uppercase tracking-wider mb-2">
+                        Glavni istraživački projekt
+                    </span>
+                    <h2 class="text-3xl font-black text-white tracking-tight">HiveSentinel</h2>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-semibold">
+                    U razvoju • Prototip 2026./2027.
+                </span>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                <strong class="text-amber-200">HiveSentinel</strong> je pametni Edge-AI sustav za kontinuirani nadzor košnica i rano predviđanje rojenja. Razvijen je na prilagođenoj tiskanoj pločici (PCB) s više senzora koji prate stanje pčelinje zajednice u stvarnom vremenu bez potrebe za stalnim otvaranjem košnice.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
+                    <div class="text-amber-300 font-bold text-sm">⚖️ Težina i unos</div>
+                    <p class="text-xs text-sky-100/80 mt-1">Precizno praćenje unosa nektara i naglih padova težine pri rojenju.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
+                    <div class="text-amber-300 font-bold text-sm">🌡️ Klima u košnici</div>
+                    <p class="text-xs text-sky-100/80 mt-1">Senzori temperature i vlage za nadzor legla i zimskog klupka.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
+                    <div class="text-amber-300 font-bold text-sm">🔊 Zvuk i vibracije</div>
+                    <p class="text-xs text-sky-100/80 mt-1">Akustična i vibracijska analiza ponašanja pčela za rano upozorenje.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-950/70 border border-sky-300/20">
+                    <div class="text-amber-300 font-bold text-sm">☀️ Autonomno napajanje</div>
+                    <p class="text-xs text-sky-100/80 mt-1">Solarno punjenje i baterijski sustav prilagođen radu na terenu.</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    Prati razvoj na YouTubeu →
+                </a>
+                <a href="#natjecaji"
+                   class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition">
+                    EU fondovi i natječaji
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. SEKCIJA: Rotirajući krugovi -->
         <section id="izazov" class="space-y-4">
             <div class="text-center">
                 <h2 class="text-2xl font-extrabold text-white">Izazov: Rotirajući krugovi (1–57)</h2>
@@ -169,7 +218,7 @@
             </div>
         </section>
 
-        <!-- 2. SEKCIJA: EU fondovi i natječaji -->
+        <!-- 3. SEKCIJA: EU fondovi i natječaji -->
         <section id="natjecaji" class="space-y-4">
             <div>
                 <h2 class="text-2xl font-extrabold text-amber-300">EU fondovi i natječaji</h2>
@@ -199,7 +248,7 @@
             </div>
         </section>
 
-        <!-- 3. SEKCIJA: Najnovije vijesti (osvježavanje svakih sat vremena) -->
+        <!-- 4. SEKCIJA: Najnovije vijesti (osvježavanje svakih sat vremena) -->
         <section id="vijesti" class="space-y-4">
             <div class="flex items-center justify-between gap-2 flex-wrap">
                 <h2 class="text-2xl font-extrabold text-white">Najnovije vijesti</h2>
@@ -383,4 +432,3 @@
     </script>
 </body>
 </html>
-
