@@ -47,4 +47,115 @@
             <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold uppercase tracking-wider">
                 Glavni projekt • Pčelarstvo &amp; IoT
             </span>
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking
+            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                HiveSentinel — Pametni nadzor košnica
+            </h1>
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+                Istraživački projekt za rano predviđanje rojenja pčela uz pomoć vlastite tiskane pločice (PCB), senzora težine, temperature, vlage, vibracija i akustike.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="hivesentinel.html"
+                   class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    Otvori detalje projekta HiveSentinel →
+                </a>
+                <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition">
+                    Pogledaj YouTube kanal ▶
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. SEKCIJA: EU fondovi i potpore -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-extrabold text-white">Korisne poveznice — EU fondovi i potpore</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="https://www.apprrr.hr/" target="_blank" rel="noopener noreferrer"
+                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
+                    <h3 class="text-base font-bold text-amber-300">APPRRR</h3>
+                    <p class="text-xs text-sky-100/75">Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju.</p>
+                </a>
+                <a href="https://hamagbicro.hr/" target="_blank" rel="noopener noreferrer"
+                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
+                    <h3 class="text-base font-bold text-amber-300">HAMAG-BICRO</h3>
+                    <p class="text-xs text-sky-100/75">Potpore za inovacije, digitalizaciju i malo gospodarstvo.</p>
+                </a>
+                <a href="https://eufondovi.gov.hr/" target="_blank" rel="noopener noreferrer"
+                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
+                    <h3 class="text-base font-bold text-amber-300">EU fondovi</h3>
+                    <p class="text-xs text-sky-100/75">Pregled otvorenih i najavljenih natječaja u Republici Hrvatskoj.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. SEKCIJA: Mini igra memorije za mobitel -->
+        <section class="p-6 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white">Brza igra: Pronađi parove</h2>
+                    <p class="text-xs text-sky-200/75">Kratka razbibriga za mobitel — spojite sve iste sličice.</p>
+                </div>
+                <button id="resetBtn"
+                        class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                    Nova igra
+                </button>
+            </div>
+            <div id="gameBoard" class="grid grid-cols-4 gap-3 max-w-xs mx-auto pt-2"></div>
+            <p id="gameStatus" class="text-center text-xs text-amber-200 font-semibold h-4"></p>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-sky-400/15 mt-8 py-6 text-center text-xs text-sky-200/60">
+        © 2026 Medna polja i vrtovi — <a href="hivesentinel.html" class="text-amber-300 hover:underline">HiveSentinel projekt</a>
+    </footer>
+
+    <script>
+        const icons = ['🐝', '🍯', '🌻', '🌱', '🐝', '🍯', '🌻', '🌱'];
+        const board = document.getElementById('gameBoard');
+        const statusEl = document.getElementById('gameStatus');
+        const resetBtn = document.getElementById('resetBtn');
+        let first = null, lock = false, matched = 0;
+
+        function startGame() {
+            board.innerHTML = '';
+            statusEl.textContent = '';
+            first = null; lock = false; matched = 0;
+            const shuffled = [...icons].sort(() => Math.random() - 0.5);
+            shuffled.forEach(icon => {
+                const btn = document.createElement('button');
+                btn.className = 'h-16 rounded-xl bg-slate-800 border border-sky-400/30 text-2xl flex items-center justify-center font-bold transition';
+                btn.dataset.icon = icon;
+                btn.textContent = '?';
+                btn.addEventListener('click', () => flip(btn));
+                board.appendChild(btn);
+            });
+        }
+
+        function flip(btn) {
+            if (lock || btn === first || btn.dataset.done === '1') return;
+            btn.textContent = btn.dataset.icon;
+            btn.classList.add('bg-amber-400/20', 'border-amber-300');
+            if (!first) { first = btn; return; }
+            if (first.dataset.icon === btn.dataset.icon) {
+                first.dataset.done = btn.dataset.done = '1';
+                first = null;
+                matched += 2;
+                if (matched === icons.length) statusEl.textContent = 'Bravo! Pronašli ste sve parove.';
+            } else {
+                lock = true;
+                setTimeout(() => {
+                    first.textContent = '?';
+                    btn.textContent = '?';
+                    first.classList.remove('bg-amber-400/20', 'border-amber-300');
+                    btn.classList.remove('bg-amber-400/20', 'border-amber-300');
+                    first = null; lock = false;
+                }, 700);
+            }
+        }
+
+        resetBtn.addEventListener('click', startGame);
+        startGame();
+    </script>
+
+</body>
+</html>
