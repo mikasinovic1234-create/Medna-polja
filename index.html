@@ -56,4 +56,133 @@
                 </p>
             </div>
 
-            <div class="grid grid-
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Projekt 1: Pametna pčelarska vaga -->
+                <article class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+                            1. Projekt • Dovršeno i u radu
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-white">
+                            Pametna pčelarska vaga
+                        </h2>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            Solarni nadzor težine, temperature i vlage košnica s daljinskim očitanjem na mobitelu — izrađena i testirana u vlastitom pčelinjaku kao temelj za daljnji razvoj pametnog pčelarstva.
+                        </p>
+                    </div>
+                    <div class="pt-2">
+                        <a href="vaga.html"
+                           class="inline-block px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                            Otvori detalje pametne vage →
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Projekt 2: Međunarodni istraživački projekt HiveSentinel -->
+                <article class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+                            2. Projekt • Međunarodna suradnja
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-white leading-snug">
+                            Međunarodni istraživački projekt HiveSentinel
+                        </h2>
+                        <p class="text-sm text-slate-200 leading-relaxed">
+                            Pametni sustav i umjetna inteligencija za rano predviđanje rojenja pčela — od vlastite tiskane pločice (PCB) do suradnje s tehnološkim partnerima u Shenzhenu.
+                        </p>
+                    </div>
+                    <div class="pt-2">
+                        <a href="hivesentinel.html"
+                           class="inline-block px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                            Otvori detalje projekta HiveSentinel →
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 2. SEKCIJA: Vremenska prognoza uživo + DHMZ -->
+        <section class="p-6 rounded-3xl bg-slate-900/90 border border-sky-400/25 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white">☀️ Vremenska prognoza — Donje Dubrave / Generalski Stol</h2>
+                    <p class="text-xs text-sky-200/75">Trenutni uvjeti uživo za planiranje rada na pčelinjaku i u vrtu.</p>
+                </div>
+                <a href="https://meteo.hr/" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 hover:bg-sky-500/30 text-sky-200 font-bold text-xs transition">
+                    Detaljna prognoza (DHMZ) →
+                </a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-sky-400/15">
+                    <p class="text-[11px] text-sky-200/70">Temperatura</p>
+                    <p id="wTemp" class="text-xl font-black text-amber-300">— °C</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-sky-400/15">
+                    <p class="text-[11px] text-sky-200/70">Vjetar</p>
+                    <p id="wWind" class="text-xl font-black text-white">— km/h</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-sky-400/15">
+                    <p class="text-[11px] text-sky-200/70">Vlažnost zraka</p>
+                    <p id="wHum" class="text-xl font-black text-sky-300">— %</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-sky-400/15">
+                    <p class="text-[11px] text-sky-200/70">Status</p>
+                    <p id="wStatus" class="text-sm font-bold text-emerald-300 pt-1">Učitavanje...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEKCIJA: EU fondovi i potpore -->
+        <section class="space-y-4">
+            <h2 class="text-2xl font-extrabold text-white">Korisne poveznice — EU fondovi i potpore</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="https://www.apprrr.hr/" target="_blank" rel="noopener noreferrer"
+                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
+                    <h3 class="text-base font-bold text-amber-300">APPRRR</h3>
+                    <p class="text-xs text-sky-100/75">Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju.</p>
+                </a>
+                <a href="https://hamagbicro.hr/" target="_blank" rel="noopener noreferrer"
+                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
+                    <h3 class="text-base font-bold text-amber-300">HAMAG-BICRO</h3>
+                    <p class="text-xs text-sky-100/75">Potpore za inovacije, digitalizaciju i malo gospodarstvo.</p>
+                </a>
+                <a href="https://eufondovi.gov.hr/" target="_blank" rel="noopener noreferrer"
+                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
+                    <h3 class="text-base font-bold text-amber-300">EU fondovi</h3>
+                    <p class="text-xs text-sky-100/75">Pregled otvorenih i najavljenih natječaja u Republici Hrvatskoj.</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-sky-400/15 mt-8 py-6 text-center text-xs text-sky-200/60">
+        © 2026 Medna polja i vrtovi — <a href="vaga.html" class="text-amber-300 hover:underline">Pametna vaga</a> • <a href="hivesentinel.html" class="text-amber-300 hover:underline">HiveSentinel projekt</a>
+    </footer>
+
+    <script>
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=45.34&longitude=15.38&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Europe%2FZagreb')
+            .then(r => r.json())
+            .then(d => {
+                const c = d.current;
+                document.getElementById('wTemp').textContent = Math.round(c.temperature_2m) + ' °C';
+                document.getElementById('wWind').textContent = Math.round(c.wind_speed_10m) + ' km/h';
+                document.getElementById('wHum').textContent = c.relative_humidity_2m + ' %';
+                const code = c.weather_code;
+                let text = 'Vedro / pretežno vedro';
+                if (code >= 1 && code <= 3) text = 'Djelomično oblačno';
+                else if (code >= 45 && code <= 48) text = 'Magla';
+                else if (code >= 51 && code <= 67) text = 'Kiša / rosulja';
+                else if (code >= 71 && code <= 77) text = 'Snijeg';
+                else if (code >= 80 && code <= 82) text = 'Pljuskovi';
+                else if (code >= 95) text = 'Grmljavina';
+                document.getElementById('wStatus').textContent = text;
+            })
+            .catch(() => {
+                document.getElementById('wStatus').textContent = 'Pogledajte DHMZ';
+            });
+    </script>
+
+</body>
+</html>
