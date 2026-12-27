@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pametna pčelarska vaga — Medna polja i vrtovi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: #050b18;
+            color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Zaglavlje -->
+    <header class="bg-slate-900/90 border-b border-sky-400/20 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2 text-amber-300 font-black text-base sm:text-lg tracking-tight">
+                <span>🐝</span>
+                <span>Medna polja i vrtovi</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html"
+                   class="px-3 py-1.5 rounded-xl bg-slate-800 border border-sky-400/30 text-sky-200 hover:bg-slate-700 font-bold text-xs transition">
+                    ← Naslovnica
+                </a>
+                <a href="hivesentinel.html"
+                   class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 hover:bg-amber-400/30 font-bold text-xs transition">
+                    HiveSentinel
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-8 flex-1 w-full">
+
+        <!-- Uvod -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/60 border border-sky-400/30 shadow-xl space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-bold uppercase tracking-wider">
+                1. Razvojni projekt • Dovršeno i u radu
+            </span>
+            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                Pametna pčelarska vaga
+            </h1>
+            <p class="text-base sm:text-lg text-amber-200 font-semibold">
+                Razvoj vlastitog sustava za kontinuirano praćenje mase pčelinje zajednice
+            </p>
+            <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
+                <p>Pametna pčelarska vaga rezultat je samostalnog razvoja i praktičnog istraživanja mogućnosti primjene elektroničkih tehnologija u suvremenom pčelarstvu.</p>
+                <p>Projekt je nastao iz potrebe za kontinuiranim praćenjem promjena mase košnice, bez potrebe za svakodnevnim fizičkim dolaskom i ručnim vaganjem.</p>
+            </div>
+        </section>
+
+        <!-- Tehnička izvedba -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
+            <h2 class="text-2xl font-extrabold text-amber-300">Tehnička izvedba</h2>
+            <p class="text-sm sm:text-base text-slate-200">Razvijen je vlastiti mjerni sustav koji uključuje:</p>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200 pl-2">
+                <li>četiri mjerne ćelije nosivosti 50 kg</li>
+                <li>HX711 modul za precizno očitavanje signala mjernih ćelija</li>
+                <li>mikrokontroler XIAO ESP32S3</li>
+                <li>samostalno solarno napajanje</li>
+                <li>bežični prijenos podataka</li>
+                <li>vlastitu nosivu konstrukciju prilagođenu postavljanju košnice.</li>
+            </ul>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
+                Posebna pozornost posvećena je konstrukciji platforme, rasporedu mjernih ćelija, kalibraciji i stabilnosti mjerenja u stvarnim uvjetima pčelinjaka.
+            </p>
+        </section>
+
+        <!-- Praktična primjena -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
+            <h2 class="text-2xl font-extrabold text-amber-300">Praktična primjena</h2>
+            <p class="text-sm sm:text-base text-slate-200">Kontinuirano praćenje mase omogućuje uvid u:</p>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200 pl-2">
+                <li>dnevne i sezonske promjene mase košnice</li>
+                <li>intenzitet unosa nektara tijekom pašnog razdoblja</li>
+                <li>potrošnju zaliha tijekom zime</li>
+                <li>promjene povezane s razvojem i aktivnošću pčelinje zajednice</li>
+                <li>moguće neuobičajene promjene koje zahtijevaju pozornost pčelara.</li>
+            </ul>
+        </section>
+
+        <!-- Razvojni značaj -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-amber-400/25 space-y-4">
+            <h2 class="text-2xl font-extrabold text-amber-300">Razvojni značaj</h2>
+            <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p>Izrada i ispitivanje pametne pčelarske vage predstavljali su važan korak u stjecanju praktičnog iskustva s mjernim sustavima, senzorima, mikrokontrolerima i obradom podataka.</p>
+                <p>Stečeno iskustvo postalo je jedna od tehničkih i konceptualnih osnova za daljnji razvoj projekta <strong>HiveSentinel</strong>, koji proširuje praćenje mase na više međusobno povezanih parametara unutar i oko košnice.</p>
+            </div>
+            <div class="pt-4 border-t border-sky-400/15 space-y-1 text-sm text-sky-100/90">
+                <p><strong>Status projekta:</strong> vlastita konstrukcija izrađena i ispitivana u pčelarskim uvjetima.</p>
+                <p><strong>Autor i razvijatelj:</strong> Boško Mikašinović, Hrvatska.</p>
+            </div>
+            <div class="pt-3 flex flex-wrap gap-3">
+                <a href="hivesentinel.html"
+                   class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    Pogledaj projekt HiveSentinel →
+                </a>
+                <a href="index.html"
+                   class="px-5 py-3 rounded-xl bg-slate-800 border border-sky-400/30 hover:bg-slate-700 text-sky-200 font-bold text-xs sm:text-sm transition">
+                    ← Povratak na naslovnicu
+                </a>
+            </div>
+        </section>
+
+        <!-- Galerija fotografija -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
+            <h2 class="text-2xl font-extrabold text-amber-300">Galerija fotografija</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
+                    <img src="vaga1.jpg" alt="Pametna pčelarska vaga 1" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
+                    <img src="vaga2.jpg" alt="Pametna pčelarska vaga 2" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
+                    <img src="vaga3.jpg" alt="Pametna pčelarska vaga 3" class="w-full h-64 object-cover">
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
+                    <img src="vaga4.jpg" alt="Pametna pčelarska vaga 4" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-sky-400/15 mt-8 py-6 text-center text-xs text-sky-200/60">
+        © 2026 Medna polja i vrtovi — <a href="index.html" class="text-amber-300 hover:underline">Naslovnica</a> • <a href="hivesentinel.html" class="text-amber-300 hover:underline">HiveSentinel</a>
+    </footer>
+
+</body>
+</html>
