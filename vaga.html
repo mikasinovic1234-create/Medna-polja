@@ -22,13 +22,18 @@
 
     <!-- Zaglavlje -->
     <header class="bg-slate-900/90 border-b border-sky-400/20 sticky top-0 z-50 backdrop-blur-md">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
             <a href="index.html" class="flex items-center gap-2 text-amber-300 font-black text-base sm:text-lg tracking-tight">
                 <span>🐝</span>
                 <span>Medna polja i vrtovi</span>
             </a>
             <div class="flex items-center gap-2">
-                <a href="index.html"
+                <!-- Izbor jezika HR / EN -->
+                <div class="flex items-center rounded-xl bg-slate-800 border border-sky-400/30 p-0.5 text-xs font-bold">
+                    <button id="btnHR" onclick="setLang('hr')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">HR</button>
+                    <button id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition">EN</button>
+                </div>
+                <a href="index.html" data-i18n="navHome"
                    class="px-3 py-1.5 rounded-xl bg-slate-800 border border-sky-400/30 text-sky-200 hover:bg-slate-700 font-bold text-xs transition">
                     ← Naslovnica
                 </a>
@@ -44,68 +49,68 @@
 
         <!-- Uvod -->
         <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/60 border border-sky-400/30 shadow-xl space-y-4">
-            <span class="inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-bold uppercase tracking-wider">
+            <span data-i18n="badge" class="inline-block px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-bold uppercase tracking-wider">
                 1. Razvojni projekt • Dovršeno i u radu
             </span>
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h1 data-i18n="title" class="text-3xl sm:text-4xl font-black text-white tracking-tight">
                 Pametna pčelarska vaga
             </h1>
-            <p class="text-base sm:text-lg text-amber-200 font-semibold">
+            <p data-i18n="subtitle" class="text-base sm:text-lg text-amber-200 font-semibold">
                 Razvoj vlastitog sustava za kontinuirano praćenje mase pčelinje zajednice
             </p>
             <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
-                <p>Pametna pčelarska vaga rezultat je samostalnog razvoja i praktičnog istraživanja mogućnosti primjene elektroničkih tehnologija u suvremenom pčelarstvu.</p>
-                <p>Projekt je nastao iz potrebe za kontinuiranim praćenjem promjena mase košnice, bez potrebe za svakodnevnim fizičkim dolaskom i ručnim vaganjem.</p>
+                <p data-i18n="intro1">Pametna pčelarska vaga rezultat je samostalnog razvoja i praktičnog istraživanja mogućnosti primjene elektroničkih tehnologija u suvremenom pčelarstvu.</p>
+                <p data-i18n="intro2">Projekt je nastao iz potrebe za kontinuiranim praćenjem promjena mase košnice, bez potrebe za svakodnevnim fizičkim dolaskom i ručnim vaganjem.</p>
             </div>
         </section>
 
         <!-- Tehnička izvedba -->
         <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
-            <h2 class="text-2xl font-extrabold text-amber-300">Tehnička izvedba</h2>
-            <p class="text-sm sm:text-base text-slate-200">Razvijen je vlastiti mjerni sustav koji uključuje:</p>
+            <h2 data-i18n="techTitle" class="text-2xl font-extrabold text-amber-300">Tehnička izvedba</h2>
+            <p data-i18n="techIntro" class="text-sm sm:text-base text-slate-200">Razvijen je vlastiti mjerni sustav koji uključuje:</p>
             <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200 pl-2">
-                <li>četiri mjerne ćelije nosivosti 50 kg</li>
-                <li>HX711 modul za precizno očitavanje signala mjernih ćelija</li>
-                <li>mikrokontroler XIAO ESP32S3</li>
-                <li>samostalno solarno napajanje</li>
-                <li>bežični prijenos podataka</li>
-                <li>vlastitu nosivu konstrukciju prilagođenu postavljanju košnice.</li>
+                <li data-i18n="tech1">četiri mjerne ćelije nosivosti 50 kg</li>
+                <li data-i18n="tech2">HX711 modul za precizno očitavanje signala mjernih ćelija</li>
+                <li data-i18n="tech3">mikrokontroler XIAO ESP32S3</li>
+                <li data-i18n="tech4">samostalno solarno napajanje</li>
+                <li data-i18n="tech5">bežični prijenos podataka</li>
+                <li data-i18n="tech6">vlastitu nosivu konstrukciju prilagođenu postavljanju košnice.</li>
             </ul>
-            <p class="text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
+            <p data-i18n="techOutro" class="text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
                 Posebna pozornost posvećena je konstrukciji platforme, rasporedu mjernih ćelija, kalibraciji i stabilnosti mjerenja u stvarnim uvjetima pčelinjaka.
             </p>
         </section>
 
         <!-- Praktična primjena -->
         <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
-            <h2 class="text-2xl font-extrabold text-amber-300">Praktična primjena</h2>
-            <p class="text-sm sm:text-base text-slate-200">Kontinuirano praćenje mase omogućuje uvid u:</p>
+            <h2 data-i18n="useTitle" class="text-2xl font-extrabold text-amber-300">Praktična primjena</h2>
+            <p data-i18n="useIntro" class="text-sm sm:text-base text-slate-200">Kontinuirano praćenje mase omogućuje uvid u:</p>
             <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200 pl-2">
-                <li>dnevne i sezonske promjene mase košnice</li>
-                <li>intenzitet unosa nektara tijekom pašnog razdoblja</li>
-                <li>potrošnju zaliha tijekom zime</li>
-                <li>promjene povezane s razvojem i aktivnošću pčelinje zajednice</li>
-                <li>moguće neuobičajene promjene koje zahtijevaju pozornost pčelara.</li>
+                <li data-i18n="use1">dnevne i sezonske promjene mase košnice</li>
+                <li data-i18n="use2">intenzitet unosa nektara tijekom pašnog razdoblja</li>
+                <li data-i18n="use3">potrošnju zaliha tijekom zime</li>
+                <li data-i18n="use4">promjene povezane s razvojem i aktivnošću pčelinje zajednice</li>
+                <li data-i18n="use5">moguće neuobičajene promjene koje zahtijevaju pozornost pčelara.</li>
             </ul>
         </section>
 
         <!-- Razvojni značaj -->
         <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-amber-400/25 space-y-4">
-            <h2 class="text-2xl font-extrabold text-amber-300">Razvojni značaj</h2>
+            <h2 data-i18n="devTitle" class="text-2xl font-extrabold text-amber-300">Razvojni značaj</h2>
             <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed">
-                <p>Izrada i ispitivanje pametne pčelarske vage predstavljali su važan korak u stjecanju praktičnog iskustva s mjernim sustavima, senzorima, mikrokontrolerima i obradom podataka.</p>
-                <p>Stečeno iskustvo postalo je jedna od tehničkih i konceptualnih osnova za daljnji razvoj projekta <strong>HiveSentinel</strong>, koji proširuje praćenje mase na više međusobno povezanih parametara unutar i oko košnice.</p>
+                <p data-i18n="dev1">Izrada i ispitivanje pametne pčelarske vage predstavljali su važan korak u stjecanju praktičnog iskustva s mjernim sustavima, senzorima, mikrokontrolerima i obradom podataka.</p>
+                <p data-i18n="dev2">Stečeno iskustvo postalo je jedna od tehničkih i konceptualnih osnova za daljnji razvoj projekta HiveSentinel, koji proširuje praćenje mase na više međusobno povezanih parametara unutar i oko košnice.</p>
             </div>
             <div class="pt-4 border-t border-sky-400/15 space-y-1 text-sm text-sky-100/90">
-                <p><strong>Status projekta:</strong> vlastita konstrukcija izrađena i ispitivana u pčelarskim uvjetima.</p>
-                <p><strong>Autor i razvijatelj:</strong> Boško Mikašinović, Hrvatska.</p>
+                <p data-i18n="status">Status projekta: vlastita konstrukcija izrađena i ispitivana u pčelarskim uvjetima.</p>
+                <p data-i18n="author">Autor i razvijatelj: Boško Mikašinović, Hrvatska.</p>
             </div>
             <div class="pt-3 flex flex-wrap gap-3">
-                <a href="hivesentinel.html"
+                <a href="hivesentinel.html" data-i18n="btnHS"
                    class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
                     Pogledaj projekt HiveSentinel →
                 </a>
-                <a href="index.html"
+                <a href="index.html" data-i18n="btnBack"
                    class="px-5 py-3 rounded-xl bg-slate-800 border border-sky-400/30 hover:bg-slate-700 text-sky-200 font-bold text-xs sm:text-sm transition">
                     ← Povratak na naslovnicu
                 </a>
@@ -114,19 +119,19 @@
 
         <!-- Galerija fotografija -->
         <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
-            <h2 class="text-2xl font-extrabold text-amber-300">Galerija fotografija</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <h2 data-i18n="galleryTitle" class="text-2xl font-extrabold text-amber-300">Galerija fotografija</h2>
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
                 <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
-                    <img src="vaga1.jpg" alt="Pametna pčelarska vaga 1" class="w-full h-64 object-cover">
+                    <img src="vaga1.jpg" alt="Pametna pčelarska vaga 1" class="w-full h-40 sm:h-64 object-cover">
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
-                    <img src="vaga2.jpg" alt="Pametna pčelarska vaga 2" class="w-full h-64 object-cover">
+                    <img src="vaga2.jpg" alt="Pametna pčelarska vaga 2" class="w-full h-40 sm:h-64 object-cover">
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
-                    <img src="vaga3.jpg" alt="Pametna pčelarska vaga 3" class="w-full h-64 object-cover">
+                    <img src="vaga3.jpg" alt="Pametna pčelarska vaga 3" class="w-full h-40 sm:h-64 object-cover">
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-sky-400/20 bg-slate-800/60">
-                    <img src="vaga4.jpg" alt="Pametna pčelarska vaga 4" class="w-full h-64 object-cover">
+                    <img src="vaga4.jpg" alt="Pametna pčelarska vaga 4" class="w-full h-40 sm:h-64 object-cover">
                 </div>
             </div>
         </section>
@@ -134,8 +139,101 @@
     </main>
 
     <footer class="border-t border-sky-400/15 mt-8 py-6 text-center text-xs text-sky-200/60">
-        © 2026 Medna polja i vrtovi — <a href="index.html" class="text-amber-300 hover:underline">Naslovnica</a> • <a href="hivesentinel.html" class="text-amber-300 hover:underline">HiveSentinel</a>
+        © 2026 Medna polja i vrtovi — <a href="index.html" data-i18n="footHome" class="text-amber-300 hover:underline">Naslovnica</a> • <a href="hivesentinel.html" class="text-amber-300 hover:underline">HiveSentinel</a>
     </footer>
+
+    <script>
+        const translations = {
+            hr: {
+                navHome: '← Naslovnica',
+                badge: '1. Razvojni projekt • Dovršeno i u radu',
+                title: 'Pametna pčelarska vaga',
+                subtitle: 'Razvoj vlastitog sustava za kontinuirano praćenje mase pčelinje zajednice',
+                intro1: 'Pametna pčelarska vaga rezultat je samostalnog razvoja i praktičnog istraživanja mogućnosti primjene elektroničkih tehnologija u suvremenom pčelarstvu.',
+                intro2: 'Projekt je nastao iz potrebe za kontinuiranim praćenjem promjena mase košnice, bez potrebe za svakodnevnim fizičkim dolaskom i ručnim vaganjem.',
+                techTitle: 'Tehnička izvedba',
+                techIntro: 'Razvijen je vlastiti mjerni sustav koji uključuje:',
+                tech1: 'četiri mjerne ćelije nosivosti 50 kg',
+                tech2: 'HX711 modul za precizno očitavanje signala mjernih ćelija',
+                tech3: 'mikrokontroler XIAO ESP32S3',
+                tech4: 'samostalno solarno napajanje',
+                tech5: 'bežični prijenos podataka',
+                tech6: 'vlastitu nosivu konstrukciju prilagođenu postavljanju košnice.',
+                techOutro: 'Posebna pozornost posvećena je konstrukciji platforme, rasporedu mjernih ćelija, kalibraciji i stabilnosti mjerenja u stvarnim uvjetima pčelinjaka.',
+                useTitle: 'Praktična primjena',
+                useIntro: 'Kontinuirano praćenje mase omogućuje uvid u:',
+                use1: 'dnevne i sezonske promjene mase košnice',
+                use2: 'intenzitet unosa nektara tijekom pašnog razdoblja',
+                use3: 'potrošnju zaliha tijekom zime',
+                use4: 'promjene povezane s razvojem i aktivnošću pčelinje zajednice',
+                use5: 'moguće neuobičajene promjene koje zahtijevaju pozornost pčelara.',
+                devTitle: 'Razvojni značaj',
+                dev1: 'Izrada i ispitivanje pametne pčelarske vage predstavljali su važan korak u stjecanju praktičnog iskustva s mjernim sustavima, senzorima, mikrokontrolerima i obradom podataka.',
+                dev2: 'Stečeno iskustvo postalo je jedna od tehničkih i konceptualnih osnova za daljnji razvoj projekta HiveSentinel, koji proširuje praćenje mase na više međusobno povezanih parametara unutar i oko košnice.',
+                status: 'Status projekta: vlastita konstrukcija izrađena i ispitivana u pčelarskim uvjetima.',
+                author: 'Autor i razvijatelj: Boško Mikašinović, Hrvatska.',
+                btnHS: 'Pogledaj projekt HiveSentinel →',
+                btnBack: '← Povratak na naslovnicu',
+                galleryTitle: 'Galerija fotografija',
+                footHome: 'Naslovnica'
+            },
+            en: {
+                navHome: '← Home',
+                badge: 'Development Project 1 • Completed & Active',
+                title: 'Smart Beekeeping Scale',
+                subtitle: 'Development of a custom system for continuous hive weight monitoring',
+                intro1: 'The smart beekeeping scale is the result of independent development and practical research into applying electronic technologies in modern beekeeping.',
+                intro2: 'The project grew out of the need to continuously track hive weight changes without daily physical visits and manual weighing.',
+                techTitle: 'Technical Design',
+                techIntro: 'A custom measurement system was developed, including:',
+                tech1: 'four 50 kg load cells',
+                tech2: 'HX711 module for precise load cell signal reading',
+                tech3: 'XIAO ESP32S3 microcontroller',
+                tech4: 'standalone solar power supply',
+                tech5: 'wireless data transmission',
+                tech6: 'custom welded frame adapted for beehive placement.',
+                techOutro: 'Special attention was paid to platform design, load cell placement, calibration, and measurement stability in real apiary conditions.',
+                useTitle: 'Practical Application',
+                useIntro: 'Continuous weight monitoring provides insight into:',
+                use1: 'daily and seasonal hive weight changes',
+                use2: 'nectar flow intensity during the honey season',
+                use3: 'winter food store consumption',
+                use4: 'changes related to colony development and activity',
+                use5: 'possible unusual changes requiring the beekeeper’s attention.',
+                devTitle: 'Development Significance',
+                dev1: 'Building and testing the smart beekeeping scale was an important step in gaining hands-on experience with measurement systems, sensors, microcontrollers, and data processing.',
+                dev2: 'This experience became one of the technical and conceptual foundations for the further development of the HiveSentinel project, which expands weight monitoring to multiple interconnected parameters inside and around the hive.',
+                status: 'Project status: custom design built and tested in real beekeeping conditions.',
+                author: 'Author and developer: Boško Mikašinović, Croatia.',
+                btnHS: 'View HiveSentinel project →',
+                btnBack: '← Back to home',
+                galleryTitle: 'Photo Gallery',
+                footHome: 'Home'
+            }
+        };
+
+        function setLang(lang) {
+            localStorage.setItem('siteLang', lang);
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            const btnHR = document.getElementById('btnHR');
+            const btnEN = document.getElementById('btnEN');
+            if (lang === 'en') {
+                btnEN.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition';
+                btnHR.className = 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
+            } else {
+                btnHR.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition';
+                btnEN.className = 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
+            }
+        }
+
+        const savedLang = localStorage.getItem('siteLang') || 'hr';
+        setLang(savedLang);
+    </script>
 
 </body>
 </html>
