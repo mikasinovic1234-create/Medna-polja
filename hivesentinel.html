@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HiveSentinel — Detalji projekta</title>
+    <title>HiveSentinel — Međunarodni istraživački projekt</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,149 +18,192 @@
         }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Zaglavlje s povratkom na početnu -->
+    <!-- Zaglavlje -->
     <header class="bg-slate-900/90 border-b border-sky-400/20 sticky top-0 z-50 backdrop-blur-md">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <a href="index.html" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-sky-200 font-bold text-xs sm:text-sm transition">
-                ← Povratak
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+            <a href="index.html" class="flex items-center gap-2 text-amber-300 font-black text-base sm:text-lg tracking-tight">
+                <span>🐝</span>
+                <span>Medna polja i vrtovi</span>
             </a>
-            <span class="text-sm sm:text-base font-black text-amber-300">HiveSentinel</span>
-            <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
-               class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition shrink-0">
-                YouTube ▶
-            </a>
+            <div class="flex items-center gap-2">
+                <!-- Izbor jezika HR / EN -->
+                <div class="flex items-center rounded-xl bg-slate-800 border border-sky-400/30 p-0.5 text-xs font-bold">
+                    <button id="btnHR" onclick="setLang('hr')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">HR</button>
+                    <button id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition">EN</button>
+                </div>
+                <a href="index.html" data-i18n="navHome"
+                   class="px-3 py-1.5 rounded-xl bg-slate-800 border border-sky-400/30 text-sky-200 hover:bg-slate-700 font-bold text-xs transition">
+                    ← Naslovnica
+                </a>
+                <a href="vaga.html" data-i18n="navScale"
+                   class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 hover:bg-amber-400/30 font-bold text-xs transition">
+                    Pametna vaga
+                </a>
+            </div>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-8 space-y-10">
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-8 flex-1 w-full">
 
         <!-- Uvod -->
-        <section class="space-y-4">
-            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold uppercase tracking-wider">
-                Istraživački projekt • Medna polja i vrtovi
+        <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/60 border border-amber-400/30 shadow-xl space-y-4">
+            <span data-i18n="badge" class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                2. Razvojni projekt • Međunarodna suradnja
             </span>
-            <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                HiveSentinel — Pametni Edge-AI sustav za nadzor košnica
+            <h1 data-i18n="title" class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                Međunarodni istraživački projekt HiveSentinel
             </h1>
-            <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-                HiveSentinel je sustav namijenjen pčelarima koji omogućuje kontinuirano praćenje pčelinjih zajednica u stvarnom vremenu bez potrebe za čestim otvaranjem košnice. Glavni cilj projekta je <strong class="text-amber-200">rano predviđanje rojenja</strong> kombinacijom više senzora i lokalne obrade podataka (Edge-AI).
+            <p data-i18n="subtitle" class="text-base sm:text-lg text-amber-200 font-semibold">
+                Pametni Edge-AI sustav za rano predviđanje rojenja pčela
             </p>
-        </section>
-
-        <!-- Tehničke značajke -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
-                <h2 class="text-lg font-bold text-amber-300">⚖️ Mjerenje težine</h2>
-                <p class="text-sm text-sky-100/80">Četiri mjerne ćelije i precizno pojačalo prate dnevni unos nektara, potrošnju hrane i nagle promjene težine koje upućuju na izlazak roja.</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
-                <h2 class="text-lg font-bold text-amber-300">🌡️ Temperatura i vlaga</h2>
-                <p class="text-sm text-sky-100/80">Senzori unutar i izvan košnice nadziru temperaturu legla, stabilnost zimskog klupka i vanjske vremenske uvjete.</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
-                <h2 class="text-lg font-bold text-amber-300">🔊 Akustika i vibracije</h2>
-                <p class="text-sm text-sky-100/80">Mikrofon i senzor vibracija hvataju promjene frekvencije zujanja pčela koje se javljaju danima prije samog rojenja.</p>
-            </div>
-            <div class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 space-y-2">
-                <h2 class="text-lg font-bold text-amber-300">☀️ Autonomno napajanje</h2>
-                <p class="text-sm text-sky-100/80">Solarno punjenje i baterijsko napajanje prilagođeno radu na terenu uz minimalnu potrošnju energije.</p>
+            <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
+                <p data-i18n="intro1">HiveSentinel je napredni nastavak rada započetog na pametnoj pčelarskoj vagi. Cilj projekta je pomoću više međusobno povezanih senzora i umjetne inteligencije (Edge AI) prepoznati rane znakove rojenja pčelinje zajednice prije nego što do samog rojenja dođe.</p>
+                <p data-i18n="intro2">Sustav se temelji na vlastitoj dvoslojnoj tiskanoj pločici (PCB) dizajniranoj u EasyEDA Pro, koja objedinjuje mjerenje težine, temperature, vlage, vibracija i zvuka unutar košnice uz nisku potrošnju energije i autonomni rad u stvarnim uvjetima pčelinjaka.</p>
             </div>
         </section>
 
-        <!-- Nacrt matične ploče (PCB) -->
-        <section class="space-y-4">
-            <h2 class="text-2xl font-extrabold text-white">Nacrt matične ploče (PCB)</h2>
-            <p class="text-sm text-sky-200/80">
-                Vlastiti dizajn dvoslojne tiskane pločice izrađen u EasyEDA Pro, koji objedinjuje mikrokontroler, senzore i sustav napajanja na jednoj kompaktnoj ploči.
-            </p>
-            <div class="rounded-2xl overflow-hidden bg-slate-900 border border-amber-300/30 p-3 text-center">
-                <img src="pcb-nacrt.webp" alt="Nacrt matične ploče HiveSentinel"
-                     class="w-full rounded-xl object-contain max-h-[500px] mx-auto"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <div style="display:none;" class="py-12 px-4 text-sm text-sky-200/70">
-                    Ovdje će se prikazati nacrt matične ploče čim u GitHub prenesete sliku pod imenom <strong class="text-amber-300">pcb-nacrt.jpg</strong>.
-                </div>
+        <!-- Fotografija iz Shenzhena -->
+        <section class="rounded-3xl overflow-hidden border border-sky-400/25 bg-slate-900/90 shadow-xl">
+            <img src="shenzhen.jpg" alt="HiveSentinel suradnja u Shenzhenu" class="w-full h-64 sm:h-96 object-cover">
+            <div class="p-4 sm:p-5 text-xs sm:text-sm text-sky-100/85">
+                <p data-i18n="photoCap">Posjet tehnološkim partnerima i proizvodnim pogonima u Shenzhenu (prosinac 2026.) u sklopu razvoja prototipa HiveSentinel.</p>
             </div>
         </section>
 
-        <!-- Galerija fotografija -->
-        <section class="space-y-4">
-            <h2 class="text-2xl font-extrabold text-white">Fotografije iz radionice i s pčelinjaka</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="rounded-2xl overflow-hidden bg-slate-900 border border-sky-400/20 p-3 text-center">
-                    <img src="slika1.jpg" alt="HiveSentinel fotografija 1"
-                         class="w-full h-64 object-cover rounded-xl"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div style="display:none;" class="py-16 text-xs text-sky-200/60">
-                        Mjesto za sliku: <strong class="text-amber-300">slika1.jpg</strong>
-                    </div>
-                </div>
-                <div class="rounded-2xl overflow-hidden bg-slate-900 border border-sky-400/20 p-3 text-center">
-                    <img src="slika2.jpg" alt="HiveSentinel fotografija 2"
-                         class="w-full h-64 object-cover rounded-xl"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <div style="display:none;" class="py-16 text-xs text-sky-200/60">
-                        Mjesto za sliku: <strong class="text-amber-300">slika2.jpg</strong>
-                    </div>
-                </div>
+        <!-- Tehnička arhitektura -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
+            <h2 data-i18n="techTitle" class="text-2xl font-extrabold text-amber-300">Tehnička arhitektura i senzori</h2>
+            <p data-i18n="techIntro" class="text-sm sm:text-base text-slate-200">Vlastita elektronička pločica HiveSentinel integrira:</p>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-slate-200 pl-2">
+                <li data-i18n="tech1">mikrokontroler ESP32-S3 za lokalnu obradu podataka (Edge AI)</li>
+                <li data-i18n="tech2">precizno mjerenje mase košnice (HX711 / ADS1232 i mjerne ćelije)</li>
+                <li data-i18n="tech3">praćenje mikroklime: temperatura i vlaga (SHT40, BME280, DS18B20)</li>
+                <li data-i18n="tech4">akustični i vibracijski nadzor za analizu ponašanja zajednice (MAX4466, LIS3DHH)</li>
+                <li data-i18n="tech5">energetski učinkovito solarno punjenje i upravljanje napajanjem (TPS63031).</li>
+            </ul>
+        </section>
+
+        <!-- Međunarodna suradnja -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/20 space-y-4">
+            <h2 data-i18n="coopTitle" class="text-2xl font-extrabold text-amber-300">Međunarodna suradnja i Shenzhen 2026.</h2>
+            <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p data-i18n="coop1">Razvoj projekta HiveSentinel ostvaruje se kroz izravnu suradnju s vodećim međunarodnim tehnološkim tvrtkama i proizvođačima elektronike iz Shenzhena u Kini — uključujući PCBWay (izrada i montaža PCBA prototipa), Seeed Studio, Dragino Technology i druge partnere.</p>
+                <p data-i18n="coop2">Tijekom prosinca 2026. godine održani su radni sastanci s inženjerima i snimanje reportaže u proizvodnim pogonima u Shenzhenu za dokumentarni prilog Hrvatske radiotelevizije (Plodovi zemlje) koji se priprema za proljeće 2027.</p>
             </div>
         </section>
-<!-- Međunarodna tehnološka suradnja -->
-<section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-amber-400/25 space-y-6">
-    <div class="space-y-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
-            Međunarodna tehnološka suradnja
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Hrvatska inovacija u susretu s kineskom tehnološkom industrijom
-        </h2>
-    </div>
 
-    <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed">
-        <p>Razvoj projekta <strong>HiveSentinel</strong> postupno je prerastao okvire samostalnog rada u vlastitom pčelinjaku i otvorio prostor za međunarodnu tehnološku suradnju.</p>
-        <p>Posebno značajan korak ostvaren je u prosincu 2026. godine, tijekom posjeta Shenzhenu, jednom od najvažnijih svjetskih središta razvoja i proizvodnje elektroničke tehnologije.</p>
-        <p>Tijekom posjeta ostvareni su neposredni kontakti s kineskim tehnološkim tvrtkama, upoznavanje s proizvodnim procesima te razgovori o mogućnostima suradnje na razvoju i izradi elektroničkih komponenti za HiveSentinel.</p>
-    </div>
-
-    <!-- Slika iz pogona u Shenzhenu -->
-    <div class="rounded-2xl overflow-hidden bg-slate-950/70 border border-sky-400/20 p-2">
-        <img src="shenzhen.jpg" alt="Posjet proizvodnom pogonu u Shenzhenu — HiveSentinel"
-             class="w-full max-h-[520px] object-cover rounded-xl"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <div style="display:none;" class="py-12 px-4 text-center text-xs text-sky-200/70">
-            Ovdje će se prikazati slika iz pogona (<code>shenzhen.jpg</code>).
-        </div>
-    </div>
-
-    <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
-        <h3 class="text-xl font-bold text-amber-300">PCBWay – od elektroničkog dizajna do proizvodnje</h3>
-        <p>Suradnja s tvrtkom PCBWay omogućila je povezivanje projekta s profesionalnim procesima proizvodnje tiskanih elektroničkih pločica i njihove montaže.</p>
-        <p>Tijekom posjeta proizvodnom pogonu u Shenzhenu imao sam priliku neposredno upoznati tehnološke procese izrade PCB-a i SMT montaže elektroničkih komponenti.</p>
-        <p>Posebno je značajna podrška koju je tvrtka pružila projektu nastalom izvan velikih istraživačkih i industrijskih sustava.</p>
-        <p>Dosadašnja suradnja i razmjena informacija predstavljaju važnu osnovu za daljnji razvoj senzorskog sustava HiveSentinel.</p>
-    </div>
-
-    <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
-        <h3 class="text-xl font-bold text-amber-300">Šira međunarodna tehnološka mreža</h3>
-        <p>Tijekom razvoja projekta uspostavljeni su i kontakti s drugim proizvođačima i razvojnim tvrtkama iz područja elektronike, senzorskih sustava i Edge AI tehnologije.</p>
-        <p>Ti kontakti otvaraju mogućnosti za razmjenu znanja, tehničko unapređenje prototipova i buduće oblike međunarodne istraživačke suradnje.</p>
-    </div>
-
-    <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
-        <h3 class="text-xl font-bold text-amber-300">Pogled prema budućnosti</h3>
-        <p>Cilj međunarodne suradnje nije samo proizvodnja elektroničkih komponenti, nego stvaranje uvjeta za razvoj, ispitivanje i znanstvenu evaluaciju novog sustava za praćenje pčelinjih zajednica.</p>
-        <p>HiveSentinel je primjer kako se praktično iskustvo, samostalna inovacija i međunarodno tehnološko okruženje mogu povezati u razvojnom projektu koji nastaje u Hrvatskoj, a razvija se uz međunarodnu suradnju.</p>
-        <p class="pt-3 text-amber-200 font-bold italic">Iz Hrvatske prema svijetu – tehnologija u službi pčelarstva.</p>
-    </div>
-</section>
+        <!-- Status i sljedeći koraci -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-amber-400/25 space-y-4">
+            <h2 data-i18n="nextTitle" class="text-2xl font-extrabold text-amber-300">Status i daljnji razvoj</h2>
+            <div class="space-y-3 text-sm sm:text-base text-slate-200 leading-relaxed">
+                <p data-i18n="next1">Dizajn tiskane pločice je dovršen, a u tijeku je isporuka prvih sklopljenih PCBA prototipa za terensko testiranje u vlastitom pčelinjaku u Donjim Dubravama.</p>
+                <p data-i18n="next2">Projekt je otvoren za daljnja istraživanja, testiranje u stvarnim uvjetima i prijavu na nacionalne i europske natječaje za poljoprivredne inovacije.</p>
+            </div>
+            <div class="pt-4 border-t border-sky-400/15 space-y-1 text-sm text-sky-100/90">
+                <p data-i18n="author">Autor i voditelj projekta: Boško Mikašinović, prof., Hrvatska.</p>
+            </div>
+            <div class="pt-3 flex flex-wrap gap-3">
+                <a href="vaga.html" data-i18n="btnScale"
+                   class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    Pogledaj pametnu vagu →
+                </a>
+                <a href="index.html" data-i18n="btnBack"
+                   class="px-5 py-3 rounded-xl bg-slate-800 border border-sky-400/30 hover:bg-slate-700 text-sky-200 font-bold text-xs sm:text-sm transition">
+                    ← Povratak na naslovnicu
+                </a>
+            </div>
+        </section>
 
     </main>
 
-    <footer class="border-t border-sky-400/15 mt-12 py-6 text-center text-xs text-sky-200/60">
-        © 2026 Medna polja i vrtovi — <a href="index.html" class="text-amber-300 hover:underline">Početna stranica</a>
+    <footer class="border-t border-sky-400/15 mt-8 py-6 text-center text-xs text-sky-200/60">
+        © 2026 Medna polja i vrtovi — <a href="index.html" data-i18n="footHome" class="text-amber-300 hover:underline">Naslovnica</a> • <a href="vaga.html" data-i18n="footScale" class="text-amber-300 hover:underline">Pametna vaga</a>
     </footer>
+
+    <script>
+        const translations = {
+            hr: {
+                navHome: '← Naslovnica',
+                navScale: 'Pametna vaga',
+                badge: '2. Razvojni projekt • Međunarodna suradnja',
+                title: 'Međunarodni istraživački projekt HiveSentinel',
+                subtitle: 'Pametni Edge-AI sustav za rano predviđanje rojenja pčela',
+                intro1: 'HiveSentinel je napredni nastavak rada započetog na pametnoj pčelarskoj vagi. Cilj projekta je pomoću više međusobno povezanih senzora i umjetne inteligencije (Edge AI) prepoznati rane znakove rojenja pčelinje zajednice prije nego što do samog rojenja dođe.',
+                intro2: 'Sustav se temelji na vlastitoj dvoslojnoj tiskanoj pločici (PCB) dizajniranoj u EasyEDA Pro, koja objedinjuje mjerenje težine, temperature, vlage, vibracija i zvuka unutar košnice uz nisku potrošnju energije i autonomni rad u stvarnim uvjetima pčelinjaka.',
+                photoCap: 'Posjet tehnološkim partnerima i proizvodnim pogonima u Shenzhenu (prosinac 2026.) u sklopu razvoja prototipa HiveSentinel.',
+                techTitle: 'Tehnička arhitektura i senzori',
+                techIntro: 'Vlastita elektronička pločica HiveSentinel integrira:',
+                tech1: 'mikrokontroler ESP32-S3 za lokalnu obradu podataka (Edge AI)',
+                tech2: 'precizno mjerenje mase košnice (HX711 / ADS1232 i mjerne ćelije)',
+                tech3: 'praćenje mikroklime: temperatura i vlaga (SHT40, BME280, DS18B20)',
+                tech4: 'akustični i vibracijski nadzor za analizu ponašanja zajednice (MAX4466, LIS3DHH)',
+                tech5: 'energetski učinkovito solarno punjenje i upravljanje napajanjem (TPS63031).',
+                coopTitle: 'Međunarodna suradnja i Shenzhen 2026.',
+                coop1: 'Razvoj projekta HiveSentinel ostvaruje se kroz izravnu suradnju s vodećim međunarodnim tehnološkim tvrtkama i proizvođačima elektronike iz Shenzhena u Kini — uključujući PCBWay (izrada i montaža PCBA prototipa), Seeed Studio, Dragino Technology i druge partnere.',
+                coop2: 'Tijekom prosinca 2026. godine održani su radni sastanci s inženjerima i snimanje reportaže u proizvodnim pogonima u Shenzhenu za dokumentarni prilog Hrvatske radiotelevizije (Plodovi zemlje) koji se priprema za proljeće 2027.',
+                nextTitle: 'Status i daljnji razvoj',
+                next1: 'Dizajn tiskane pločice je dovršen, a u tijeku je isporuka prvih sklopljenih PCBA prototipa za terensko testiranje u vlastitom pčelinjaku u Donjim Dubravama.',
+                next2: 'Projekt je otvoren za daljnja istraživanja, testiranje u stvarnim uvjetima i prijavu na nacionalne i europske natječaje za poljoprivredne inovacije.',
+                author: 'Autor i voditelj projekta: Boško Mikašinović, prof., Hrvatska.',
+                btnScale: 'Pogledaj pametnu vagu →',
+                btnBack: '← Povratak na naslovnicu',
+                footHome: 'Naslovnica',
+                footScale: 'Pametna vaga'
+            },
+            en: {
+                navHome: '← Home',
+                navScale: 'Smart Scale',
+                badge: 'Development Project 2 • International Cooperation',
+                title: 'HiveSentinel International Research Project',
+                subtitle: 'Smart Edge-AI system for early honeybee swarm prediction',
+                intro1: 'HiveSentinel is an advanced continuation of the work begun with the smart beekeeping scale. The goal of the project is to use multiple interconnected sensors and artificial intelligence (Edge AI) to detect early signs of swarming before the colony actually swarms.',
+                intro2: 'The system is built around a custom two-layer PCB designed in EasyEDA Pro, integrating weight, temperature, humidity, vibration, and acoustic monitoring inside the hive with low power consumption and autonomous operation in real apiary conditions.',
+                photoCap: 'Visit to technology partners and manufacturing facilities in Shenzhen (December 2026) as part of HiveSentinel prototype development.',
+                techTitle: 'Technical Architecture & Sensors',
+                techIntro: 'The custom HiveSentinel electronic board integrates:',
+                tech1: 'ESP32-S3 microcontroller for local data processing (Edge AI)',
+                tech2: 'precise hive weight measurement (HX711 / ADS1232 and load cells)',
+                tech3: 'microclimate monitoring: temperature and humidity (SHT40, BME280, DS18B20)',
+                tech4: 'acoustic and vibration monitoring for colony behavior analysis (MAX4466, LIS3DHH)',
+                tech5: 'energy-efficient solar charging and power management (TPS63031).',
+                coopTitle: 'International Cooperation & Shenzhen 2026',
+                coop1: 'HiveSentinel is developed through direct cooperation with leading international technology companies and electronics manufacturers in Shenzhen, China — including PCBWay (PCB/PCBA prototype manufacturing), Seeed Studio, Dragino Technology, and other partners.',
+                coop2: 'In December 2026, working meetings with engineers and filming took place at manufacturing facilities in Shenzhen for a feature report on Croatian National Television (Plodovi zemlje), scheduled for spring 2027.',
+                nextTitle: 'Status & Next Steps',
+                next1: 'The PCB design is finalized, and delivery of the first assembled PCBA prototypes is underway for field testing in my apiary in Donje Dubrave.',
+                next2: 'The project is open to further research, real-world testing, and applications for national and European agricultural innovation grants.',
+                author: 'Author and project lead: Boško Mikašinović, prof., Croatia.',
+                btnScale: 'View Smart Scale →',
+                btnBack: '← Back to home',
+                footHome: 'Home',
+                footScale: 'Smart Scale'
+            }
+        };
+
+        function setLang(lang) {
+            localStorage.setItem('siteLang', lang);
+            document.documentElement.lang = lang;
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            const btnHR = document.getElementById('btnHR');
+            const btnEN = document.getElementById('btnEN');
+            if (lang === 'en') {
+                btnEN.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition';
+                btnHR.className = 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
+            } else {
+                btnHR.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition';
+                btnEN.className = 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
+            }
+        }
+
+        const savedLang = localStorage.getItem('siteLang') || 'hr';
+        setLang(savedLang);
+    </script>
 
 </body>
 </html>
