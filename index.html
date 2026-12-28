@@ -16,6 +16,13 @@
             background: #050b18;
             color: #f8fafc;
         }
+        .mem-card {
+            aspect-ratio: 1 / 1;
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .mem-card:active {
+            transform: scale(0.95);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -138,7 +145,23 @@
             </div>
         </section>
 
-        <!-- 3. SEKCIJA: EU fondovi i potpore -->
+        <!-- 3. SEKCIJA: Mini igrica uparivanja (5 elemenata) -->
+        <section class="p-6 rounded-3xl bg-slate-900/90 border border-amber-400/25 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                    <h2 data-i18n="gameTitle" class="text-xl font-extrabold text-white">🎮 Igra uparivanja — Pčelinjak i vrt</h2>
+                    <p data-i18n="gameSub" class="text-xs text-sky-200/75">Pronađite svih 5 parova: biljka, pčela, med, suncokret i voda.</p>
+                </div>
+                <button onclick="initGame()" data-i18n="gameRestart"
+                        class="px-3.5 py-2 rounded-xl bg-amber-400/20 border border-amber-300/40 hover:bg-amber-400/30 text-amber-200 font-bold text-xs transition">
+                    Nova igra ↻
+                </button>
+            </div>
+            <div id="gameBoard" class="grid grid-cols-5 gap-2 sm:gap-3 max-w-md mx-auto pt-2"></div>
+            <p id="gameMsg" class="text-center text-xs sm:text-sm font-bold text-emerald-300 min-h-[1.25rem]"></p>
+        </section>
+
+        <!-- 4. SEKCIJA: EU fondovi i potpore -->
         <section class="space-y-4">
             <h2 data-i18n="euTitle" class="text-2xl font-extrabold text-white">Korisne poveznice — EU fondovi i potpore</h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -187,6 +210,10 @@
                 wWindLabel: 'Vjetar',
                 wHumLabel: 'Vlažnost zraka',
                 wStatusLabel: 'Status',
+                gameTitle: '🎮 Igra uparivanja — Pčelinjak i vrt',
+                gameSub: 'Pronađite svih 5 parova: biljka, pčela, med, suncokret i voda.',
+                gameRestart: 'Nova igra ↻',
+                gameWin: 'Bravo! Pronašli ste sve parove!',
                 euTitle: 'Korisne poveznice — EU fondovi i potpore',
                 eu1: 'Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju.',
                 eu2: 'Potpore za inovacije, digitalizaciju i malo gospodarstvo.',
@@ -213,6 +240,10 @@
                 wWindLabel: 'Wind',
                 wHumLabel: 'Humidity',
                 wStatusLabel: 'Status',
+                gameTitle: '🎮 Matching Game — Apiary & Garden',
+                gameSub: 'Find all 5 pairs: seedling, bee, honey, sunflower, and water.',
+                gameRestart: 'New game ↻',
+                gameWin: 'Well done! You matched all pairs!',
                 euTitle: 'Useful Links — EU Funds & Grants',
                 eu1: 'Paying Agency for Agriculture, Fisheries and Rural Development.',
                 eu2: 'Grants for innovation, digitalization, and small businesses.',
@@ -221,6 +252,8 @@
                 footHS: 'HiveSentinel Project'
             }
         };
+
+        let matchedPairs = 0;
 
         function setLang(lang) {
             localStorage.setItem('siteLang', lang);
@@ -239,11 +272,15 @@
                 btnHR.className = 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition';
                 btnEN.className = 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
             }
+            if (matchedPairs === 5) {
+                document.getElementById('gameMsg').textContent = dict.gameWin;
+            }
         }
 
         const savedLang = localStorage.getItem('siteLang') || 'hr';
         setLang(savedLang);
 
+        // Vremenska prognoza
         fetch('https://api.open-meteo.com/v1/forecast?latitude=45.34&longitude=15.38&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=Europe%2FZagreb')
             .then(r => r.json())
             .then(d => {
@@ -265,6 +302,69 @@
             .catch(() => {
                 document.getElementById('wStatus').textContent = 'DHMZ';
             });
+
+        // Igrica uparivanja 5 elemenata
+        const symbols = ['🌱', '🐝', '🍯', '🌻', '💧'];
+        let firstCard = null;
+        let lockBoard = false;
+
+        function initGame() {
+            const board = document.getElementById('gameBoard');
+            const msg = document.getElementById('gameMsg');
+            board.innerHTML = '';
+            msg.textContent = '';
+            firstCard = null;
+            lockBoard = false;
+            matchedPairs = 0;
+
+            const deck = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+            deck.forEach(sym => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.symbol = sym;
+                btn.textContent = '?';
+                btn.className = 'mem-card rounded-2xl bg-slate-800 border border-sky-400/30 text-2xl sm:text-3xl font-bold text-amber-300/60 flex items-center justify-center hover:border-amber-300/60';
+                btn.onclick = () => flipCard(btn);
+                board.appendChild(btn);
+            });
+        }
+
+        function flipCard(card) {
+            if (lockBoard || card === firstCard || card.dataset.matched === '1') return;
+            card.textContent = card.dataset.symbol;
+            card.classList.remove('bg-slate-800', 'text-amber-300/60');
+            card.classList.add('bg-amber-400/20', 'border-amber-300', 'text-white');
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
+            }
+
+            if (firstCard.dataset.symbol === card.dataset.symbol) {
+                firstCard.dataset.matched = '1';
+                card.dataset.matched = '1';
+                firstCard.classList.add('bg-emerald-500/25', 'border-emerald-400');
+                card.classList.add('bg-emerald-500/25', 'border-emerald-400');
+                firstCard = null;
+                matchedPairs++;
+                if (matchedPairs === symbols.length) {
+                    const lang = localStorage.getItem('siteLang') || 'hr';
+                    document.getElementById('gameMsg').textContent = translations[lang].gameWin;
+                }
+            } else {
+                lockBoard = true;
+                setTimeout(() => {
+                    firstCard.textContent = '?';
+                    card.textContent = '?';
+                    firstCard.className = 'mem-card rounded-2xl bg-slate-800 border border-sky-400/30 text-2xl sm:text-3xl font-bold text-amber-300/60 flex items-center justify-center hover:border-amber-300/60';
+                    card.className = 'mem-card rounded-2xl bg-slate-800 border border-sky-400/30 text-2xl sm:text-3xl font-bold text-amber-300/60 flex items-center justify-center hover:border-amber-300/60';
+                    firstCard = null;
+                    lockBoard = false;
+                }, 700);
+            }
+        }
+
+        initGame();
     </script>
 
 </body>
