@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
             margin: 0;
@@ -44,6 +45,10 @@
                    class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 hover:bg-amber-400/30 font-bold text-xs transition">
                     HiveSentinel
                 </a>
+                <a href="#kontakt" data-i18n="navContact"
+                   class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 hover:bg-sky-500/30 font-bold text-xs transition">
+                    Kontakt
+                </a>
                 <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
                    class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition shrink-0">
                     YouTube ▶
@@ -55,7 +60,7 @@
     <main class="max-w-5xl mx-auto px-4 py-8 space-y-10 flex-1 w-full">
 
         <!-- 1. SEKCIJA: Razvojni projekti -->
-        <section class="space-y-5">
+        <section class="space-y-6">
             <div class="space-y-1">
                 <span data-i18n="heroBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
                     Pčelarstvo &amp; Inovacije
@@ -68,52 +73,95 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-6">
                 <!-- Projekt 1: Pametna pčelarska vaga -->
-                <article class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl flex flex-col justify-between space-y-5">
-                    <div class="space-y-3">
-                        <span data-i18n="p1Badge" class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                            1. Projekt • Dovršeno i u radu
-                        </span>
-                        <h2 data-i18n="p1Title" class="text-2xl font-extrabold text-white">
-                            Pametna pčelarska vaga
-                        </h2>
-                        <p data-i18n="p1Desc" class="text-sm text-slate-200 leading-relaxed">
-                            Solarni nadzor težine, temperature i vlage košnica s daljinskim očitanjem na mobitelu — izrađena i testirana u vlastitom pčelinjaku kao temelj za daljnji razvoj pametnog pčelarstva.
-                        </p>
+                <article class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <span data-i18n="p1Badge" class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+                                1. Projekt • Dovršeno i u radu
+                            </span>
+                            <h2 data-i18n="p1Title" class="text-2xl sm:text-3xl font-extrabold text-white">
+                                Pametna pčelarska vaga
+                            </h2>
+                            <p data-i18n="p1Desc" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                                Solarni nadzor težine, temperature i vlage košnica s daljinskim očitanjem na mobitelu — izrađena i testirana u vlastitom pčelinjaku kao temelj za daljnji razvoj pametnog pčelarstva.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="vaga.html" data-i18n="p1Btn"
+                               class="inline-block px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                                Otvori detalje pametne vage →
+                            </a>
+                        </div>
                     </div>
-                    <div class="pt-2">
-                        <a href="vaga.html" data-i18n="p1Btn"
-                           class="inline-block px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
-                            Otvori detalje pametne vage →
-                        </a>
+                    <div class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/50">
+                        <img src="vaga-naslovna.jpg" alt="Pametna pčelarska vaga — ravnoteža cvijeća i meda"
+                             class="w-full h-auto object-cover block">
                     </div>
                 </article>
 
                 <!-- Projekt 2: Međunarodni istraživački projekt HiveSentinel -->
-                <article class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl flex flex-col justify-between space-y-5">
-                    <div class="space-y-3">
-                        <span data-i18n="p2Badge" class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
-                            2. Projekt • Međunarodna suradnja
-                        </span>
-                        <h2 data-i18n="p2Title" class="text-2xl font-extrabold text-white leading-snug">
-                            Međunarodni istraživački projekt HiveSentinel
-                        </h2>
-                        <p data-i18n="p2Desc" class="text-sm text-slate-200 leading-relaxed">
-                            Pametni sustav i umjetna inteligencija za rano predviđanje rojenja pčela — od vlastite tiskane pločice (PCB) do suradnje s tehnološkim partnerima u Shenzhenu.
-                        </p>
+                <article class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <span data-i18n="p2Badge" class="inline-block px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold">
+                                2. Projekt • Međunarodna suradnja
+                            </span>
+                            <h2 data-i18n="p2Title" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug">
+                                Međunarodni istraživački projekt HiveSentinel
+                            </h2>
+                            <p data-i18n="p2Desc" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                                Pametni sustav i umjetna inteligencija za rano predviđanje rojenja pčela — od vlastite tiskane pločice (PCB) do suradnje s tehnološkim partnerima u Shenzhenu.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="hivesentinel.html" data-i18n="p2Btn"
+                               class="inline-block px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                                Otvori detalje projekta HiveSentinel →
+                            </a>
+                        </div>
                     </div>
-                    <div class="pt-2">
-                        <a href="hivesentinel.html" data-i18n="p2Btn"
-                           class="inline-block px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
-                            Otvori detalje projekta HiveSentinel →
-                        </a>
+                    <div class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/50">
+                        <img src="hivesentinel-naslovna.jpg" alt="HiveSentinel sustav na košnici sa solarnim panelom"
+                             class="w-full h-auto object-cover block">
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- 2. SEKCIJA: Vremenska prognoza uživo + DHMZ -->
+        <!-- 2. SEKCIJA: Misija i autor -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-amber-400/10 via-slate-900 to-sky-950/60 border border-amber-400/30">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                <!-- Slika autora -->
+                <div class="flex justify-center md:justify-start">
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-amber-400/50 shadow-xl bg-slate-800 shrink-0">
+                        <img src="autor.jpg" alt="Boško Mikašinović, prof."
+                             class="w-full h-full object-cover object-top block">
+                    </div>
+                </div>
+                <!-- Tekst misije i potpis -->
+                <div class="md:col-span-2 space-y-3 text-center md:text-left">
+                    <span data-i18n="missionBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                        Naša misija
+                    </span>
+                    <h2 data-i18n="missionTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                        Spoj prirode, iskustva i pametne tehnologije
+                    </h2>
+                    <p data-i18n="missionText" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                        Naša je misija spojiti tradicionalno pčelarstvo i rad u vrtu s pristupačnom, otvorenom tehnologijom — kako bismo vlastitim iskustvom, senzorima i znanjem pomogli pčelarima da na vrijeme razumiju potrebe košnice i očuvaju ravnotežu prirode.
+                    </p>
+                    <div class="pt-2 border-t border-amber-400/20">
+                        <p class="text-base font-extrabold text-amber-300">Boško Mikašinović, prof.</p>
+                        <p data-i18n="authorRole" class="text-xs sm:text-sm text-sky-200/80 font-semibold">
+                            Samostalni kreator tehničkih rješenja
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEKCIJA: Vremenska prognoza uživo + DHMZ -->
         <section class="p-6 rounded-3xl bg-slate-900/90 border border-sky-400/25 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-3">
                 <div>
@@ -145,7 +193,7 @@
             </div>
         </section>
 
-        <!-- 3. SEKCIJA: Mini igrica uparivanja (5 elemenata) -->
+        <!-- 4. SEKCIJA: Mini igrica uparivanja (5 elemenata) -->
         <section class="p-6 rounded-3xl bg-slate-900/90 border border-amber-400/25 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-3">
                 <div>
@@ -161,24 +209,25 @@
             <p id="gameMsg" class="text-center text-xs sm:text-sm font-bold text-emerald-300 min-h-[1.25rem]"></p>
         </section>
 
-        <!-- 4. SEKCIJA: EU fondovi i potpore -->
-        <section class="space-y-4">
-            <h2 data-i18n="euTitle" class="text-2xl font-extrabold text-white">Korisne poveznice — EU fondovi i potpore</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <a href="https://www.apprrr.hr/" target="_blank" rel="noopener noreferrer"
-                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
-                    <h3 class="text-base font-bold text-amber-300">APPRRR</h3>
-                    <p data-i18n="eu1" class="text-xs text-sky-100/75">Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju.</p>
+        <!-- 5. SEKCIJA: Kontakt -->
+        <section id="kontakt" class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/25 text-center space-y-4">
+            <span data-i18n="contactBadge" class="inline-block px-3 py-1 rounded-full bg-sky-400/15 border border-sky-400/30 text-sky-200 text-xs font-bold uppercase tracking-wider">
+                Kontakt i suradnja
+            </span>
+            <h2 data-i18n="contactTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                Javite nam se
+            </h2>
+            <p data-i18n="contactText" class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                Imate pitanje o pčelarstvu, pametnoj vagi ili želite surađivati na projektu HiveSentinel? Slobodno se javite putem e-maila ili pratite naš rad na YouTubeu.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="mailto:bosmika49@gmail.com"
+                   class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    ✉ bosmika49@gmail.com
                 </a>
-                <a href="https://hamagbicro.hr/" target="_blank" rel="noopener noreferrer"
-                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
-                    <h3 class="text-base font-bold text-amber-300">HAMAG-BICRO</h3>
-                    <p data-i18n="eu2" class="text-xs text-sky-100/75">Potpore za inovacije, digitalizaciju i malo gospodarstvo.</p>
-                </a>
-                <a href="https://eufondovi.gov.hr/" target="_blank" rel="noopener noreferrer"
-                   class="p-5 rounded-2xl bg-slate-900/90 border border-sky-400/20 hover:border-amber-300/50 transition space-y-1">
-                    <h3 class="text-base font-bold text-amber-300">EU fondovi</h3>
-                    <p data-i18n="eu3" class="text-xs text-sky-100/75">Pregled otvorenih i najavljenih natječaja u Republici Hrvatskoj.</p>
+                <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm transition">
+                    YouTube kanal ▶
                 </a>
             </div>
         </section>
@@ -192,6 +241,7 @@
     <script>
         const translations = {
             hr: {
+                navContact: 'Kontakt',
                 heroBadge: 'Pčelarstvo & Inovacije',
                 heroTitle: 'Razvojni projekti',
                 heroSub: 'Od praktičnog hardvera izrađenog i testiranog u vlastitom pčelinjaku do međunarodne tehnološke suradnje.',
@@ -203,6 +253,10 @@
                 p2Title: 'Međunarodni istraživački projekt HiveSentinel',
                 p2Desc: 'Pametni sustav i umjetna inteligencija za rano predviđanje rojenja pčela — od vlastite tiskane pločice (PCB) do suradnje s tehnološkim partnerima u Shenzhenu.',
                 p2Btn: 'Otvori detalje projekta HiveSentinel →',
+                missionBadge: 'Naša misija',
+                missionTitle: 'Spoj prirode, iskustva i pametne tehnologije',
+                missionText: 'Naša je misija spojiti tradicionalno pčelarstvo i rad u vrtu s pristupačnom, otvorenom tehnologijom — kako bismo vlastitim iskustvom, senzorima i znanjem pomogli pčelarima da na vrijeme razumiju potrebe košnice i očuvaju ravnotežu prirode.',
+                authorRole: 'Samostalni kreator tehničkih rješenja',
                 weatherTitle: '☀️ Vremenska prognoza — na pčelinjaku',
                 weatherSub: 'Trenutni uvjeti uživo za planiranje rada na pčelinjaku i u vrtu.',
                 weatherBtn: 'Detaljna prognoza (DHMZ) →',
@@ -214,14 +268,14 @@
                 gameSub: 'Pronađite svih 5 parova: biljka, pčela, med, suncokret i voda.',
                 gameRestart: 'Nova igra ↻',
                 gameWin: 'Bravo! Pronašli ste sve parove!',
-                euTitle: 'Korisne poveznice — EU fondovi i potpore',
-                eu1: 'Agencija za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju.',
-                eu2: 'Potpore za inovacije, digitalizaciju i malo gospodarstvo.',
-                eu3: 'Pregled otvorenih i najavljenih natječaja u Republici Hrvatskoj.',
+                contactBadge: 'Kontakt i suradnja',
+                contactTitle: 'Javite nam se',
+                contactText: 'Imate pitanje o pčelarstvu, pametnoj vagi ili želite surađivati na projektu HiveSentinel? Slobodno se javite putem e-maila ili pratite naš rad na YouTubeu.',
                 footScale: 'Pametna vaga',
                 footHS: 'HiveSentinel projekt'
             },
             en: {
+                navContact: 'Contact',
                 heroBadge: 'Beekeeping & Innovation',
                 heroTitle: 'Development Projects',
                 heroSub: 'From practical hardware built and tested in my own apiary to international technology collaboration.',
@@ -233,6 +287,10 @@
                 p2Title: 'HiveSentinel International Research Project',
                 p2Desc: 'Smart Edge-AI system for early honeybee swarm prediction — from custom PCB design to collaboration with technology partners in Shenzhen.',
                 p2Btn: 'Open HiveSentinel project details →',
+                missionBadge: 'Our Mission',
+                missionTitle: 'Connecting Nature, Experience, and Smart Technology',
+                missionText: 'Our mission is to bridge traditional beekeeping and gardening with accessible, open technology — using hands-on experience, sensors, and shared knowledge to help beekeepers understand hive needs in time and preserve nature\'s balance.',
+                authorRole: 'Independent Creator of Technical Solutions',
                 weatherTitle: '☀️ Weather Forecast — at the Apiary',
                 weatherSub: 'Live current conditions for planning work in the apiary and garden.',
                 weatherBtn: 'Detailed forecast (DHMZ) →',
@@ -244,10 +302,9 @@
                 gameSub: 'Find all 5 pairs: seedling, bee, honey, sunflower, and water.',
                 gameRestart: 'New game ↻',
                 gameWin: 'Well done! You matched all pairs!',
-                euTitle: 'Useful Links — EU Funds & Grants',
-                eu1: 'Paying Agency for Agriculture, Fisheries and Rural Development.',
-                eu2: 'Grants for innovation, digitalization, and small businesses.',
-                eu3: 'Overview of open and upcoming tenders in Croatia.',
+                contactBadge: 'Contact & Collaboration',
+                contactTitle: 'Get in Touch',
+                contactText: 'Have a question about beekeeping, the smart scale, or interested in collaborating on the HiveSentinel project? Feel free to reach out via email or follow our work on YouTube.',
                 footScale: 'Smart Scale',
                 footHS: 'HiveSentinel Project'
             }
