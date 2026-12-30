@@ -40,7 +40,6 @@
                 <span>Medna polja i vrtovi</span>
             </a>
             <div class="flex items-center gap-2">
-                <!-- Izbor jezika HR / EN -->
                 <div class="flex items-center rounded-xl bg-slate-800 border border-sky-400/30 p-0.5 text-xs font-bold">
                     <button id="btnHR" onclick="setLang('hr')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">HR</button>
                     <button id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition">EN</button>
@@ -72,28 +71,71 @@
             </p>
         </section>
 
-        <!-- 2. SEKCIJA: Nacrt matične ploče i autorska PCB pločica -->
+        <!-- 2. SEKCIJA: O projektu i tehničke značajke -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/25 space-y-6">
+            <div class="space-y-2">
+                <h2 data-i18n="aboutTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                    Cilj projekta: rano prepoznavanje rojenja
+                </h2>
+                <p data-i18n="aboutDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Prirodno rojenje pčela jedna je od najvećih nepoznanica u modernom pčelarstvu. Dok klasična pčelarska vaga pokazuje promjene težine i unos nektara, HiveSentinel ide korak dalje: kombinira podatke više senzora u stvarnom vremenu kako bi prepoznao rane akustične, vibracijske i toplinske promjene u košnici prije nego što pčelinje društvo krene u rojenje.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🧠</p>
+                    <h3 data-i18n="f1Title" class="font-bold text-amber-300 text-sm">ESP32-S3 &amp; Edge-AI</h3>
+                    <p data-i18n="f1Desc" class="text-xs text-slate-300 leading-relaxed">Snažan mikrokontroler za lokalnu obradu signala iz košnice i nisku potrošnju energije na terenu.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">⚖️</p>
+                    <h3 data-i18n="f2Title" class="font-bold text-amber-300 text-sm">Precizno vaganje</h3>
+                    <p data-i18n="f2Desc" class="text-xs text-slate-300 leading-relaxed">24-bitni ADC (HX711) i mjerne ćelije za kontinuirano praćenje težine košnice i dinamike unosa.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🌡️</p>
+                    <h3 data-i18n="f3Title" class="font-bold text-amber-300 text-sm">Klima u košnici</h3>
+                    <p data-i18n="f3Desc" class="text-xs text-slate-300 leading-relaxed">Senzori temperature i vlage (DS18B20, SHT40, BME280) za praćenje mikroklimatskih uvjeta legla.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🎤</p>
+                    <h3 data-i18n="f4Title" class="font-bold text-amber-300 text-sm">Akustika i vibracije</h3>
+                    <p data-i18n="f4Desc" class="text-xs text-slate-300 leading-relaxed">Senzor vibracija (LIS3DHH) i mikrofonsko pretpojačalo (MAX4466) za detekciju promjene zvuka zajednice.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">☀️</p>
+                    <h3 data-i18n="f5Title" class="font-bold text-amber-300 text-sm">Solarno napajanje</h3>
+                    <p data-i18n="f5Desc" class="text-xs text-slate-300 leading-relaxed">Integrirani sustav punjenja baterija za autonoman cjelogodišnji rad bez potrebe za mrežnim napajanjem.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🌍</p>
+                    <h3 data-i18n="f6Title" class="font-bold text-amber-300 text-sm">Otvoreno istraživanje</h3>
+                    <p data-i18n="f6Desc" class="text-xs text-slate-300 leading-relaxed">Projekt se razvija i testira na vlastitom stacionarnom pčelinjaku u Donjim Dubravama u suradnji s partnerima iz Kine.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SEKCIJA: Nacrt matične ploče i autorska PCB pločica -->
         <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl space-y-6">
             <div class="space-y-2">
                 <h2 data-i18n="hwTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
                     Autorski hardver: od nacrta do gotove pločice
                 </h2>
                 <p data-i18n="hwDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
-                    Matična ploča dizajnirana je u EasyEDA Pro okruženju i objedinjuje ESP32-S3 mikrokontroler s preciznim senzorima težine, temperature, vlage, vibracija i akustike uz solarno napajanje.
+                    Matična ploča dizajnirana je u EasyEDA Pro okruženju kao dvoslojna tiskana pločica (PCB) prilagođena radu na otvorenom u pčelinjaku.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Slika 1: Nacrt (pcb-nacrt.webp) -->
                 <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
                     <img src="pcb-nacrt.webp" alt="Nacrt matične ploče HiveSentinel"
                          class="w-full h-64 sm:h-72 object-contain bg-slate-950 p-2 block">
                     <figcaption data-i18n="capPcbDraft" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
-                        <strong class="text-amber-300">Nacrt matične ploče:</strong> Shema i raspored vodova na dvoslojnoj tiskanoj pločici dizajniranoj za stabilan terenski rad u pčelinjaku.
+                        <strong class="text-amber-300">Nacrt matične ploče:</strong> Shema i raspored vodova na dvoslojnoj tiskanoj pločici dizajniranoj za stabilan terenski rad.
                     </figcaption>
                 </figure>
 
-                <!-- Slika 2: Gotova pločica (hivesentinel-naslovna.jpg) -->
                 <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
                     <img src="hivesentinel-naslovna.jpg" alt="HiveSentinel autorska PCB pločica"
                          class="w-full h-64 sm:h-72 object-cover object-center block">
@@ -104,7 +146,7 @@
             </div>
         </section>
 
-        <!-- 3. SEKCIJA: Posjet pogonima PCBWay u Shenzhenu -->
+        <!-- 4. SEKCIJA: Posjet pogonima PCBWay u Shenzhenu -->
         <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl space-y-6">
             <div class="space-y-2">
                 <span data-i18n="szBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
@@ -119,18 +161,18 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Slika 3: Pogon (Shenzhen.jpg) -->
+                <!-- Slika 1: Pogon u odijelima (shenzhen.jpg - malo s) -->
                 <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
-                    <img src="Shenzhen.jpg" alt="Obilazak PCBWay proizvodnog pogona u Shenzhenu u zaštitnoj odjeći"
+                    <img src="shenzhen.jpg" alt="Obilazak PCBWay proizvodnog pogona u Shenzhenu u zaštitnoj odjeći"
                          class="w-full h-64 sm:h-72 object-cover object-center block">
                     <figcaption data-i18n="capSzFactory" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
                         <strong class="text-amber-300">Obilazak proizvodnje:</strong> Boško Mikašinović s predstavnicima tvrtke PCBWay u zaštitnim antistatičkim odijelima tijekom posjeta tvornici u Shenzhenu.
                     </figcaption>
                 </figure>
 
-                <!-- Slika 4: Sastanak / Intervju (shenzhen-sastanak.jpg) -->
+                <!-- Slika 2: Sastanak / Intervju (Shenzhen-sastanak.jpg - veliko S) -->
                 <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
-                    <img src="shenzhen-sastanak.jpg" alt="Radni sastanak i intervju u uredu PCBWay u Shenzhenu"
+                    <img src="Shenzhen-sastanak.jpg" alt="Radni sastanak i intervju u uredu PCBWay u Shenzhenu"
                          class="w-full h-64 sm:h-72 object-cover object-center block">
                     <figcaption data-i18n="capSzMeeting" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
                         <strong class="text-amber-300">Sastanak i intervju:</strong> Razgovor s timom tvrtke PCBWay u njihovom sjedištu u Shenzhenu uz predstavljene prototipove elektroničkih pločica za HiveSentinel.
@@ -139,7 +181,7 @@
             </div>
         </section>
 
-        <!-- 4. SEKCIJA: Kontakt i povratak -->
+        <!-- 5. SEKCIJA: Kontakt i povratak -->
         <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/25 text-center space-y-4">
             <h2 data-i18n="ctaTitle" class="text-2xl font-extrabold text-white">
                 Zanima vas suradnja ili tehnički detalji?
@@ -173,9 +215,23 @@
                 heroBadge: "Međunarodni istraživački projekt",
                 heroTitle: "HiveSentinel",
                 heroSub: "Pametni Edge-AI i IoT sustav za kontinuirani nadzor pčelinjih zajednica i rano predviđanje rojenja — razvijen na temelju vlastite tiskane pločice (PCB) i međunarodne suradnje s tehnološkim partnerima u Shenzhenu.",
+                aboutTitle: "Cilj projekta: rano prepoznavanje rojenja",
+                aboutDesc: "Prirodno rojenje pčela jedna je od najvećih nepoznanica u modernom pčelarstvu. Dok klasična pčelarska vaga pokazuje promjene težine i unos nektara, HiveSentinel ide korak dalje: kombinira podatke više senzora u stvarnom vremenu kako bi prepoznao rane akustične, vibracijske i toplinske promjene u košnici prije nego što pčelinje društvo krene u rojenje.",
+                f1Title: "ESP32-S3 & Edge-AI",
+                f1Desc: "Snažan mikrokontroler za lokalnu obradu signala iz košnice i nisku potrošnju energije na terenu.",
+                f2Title: "Precizno vaganje",
+                f2Desc: "24-bitni ADC (HX711) i mjerne ćelije za kontinuirano praćenje težine košnice i dinamike unosa.",
+                f3Title: "Klima u košnici",
+                f3Desc: "Senzori temperature i vlage (DS18B20, SHT40, BME280) za praćenje mikroklimatskih uvjeta legla.",
+                f4Title: "Akustika i vibracije",
+                f4Desc: "Senzor vibracija (LIS3DHH) i mikrofonsko pretpojačalo (MAX4466) za detekciju promjene zvuka zajednice.",
+                f5Title: "Solarno napajanje",
+                f5Desc: "Integrirani sustav punjenja baterija za autonoman cjelogodišnji rad bez potrebe za mrežnim napajanjem.",
+                f6Title: "Otvoreno istraživanje",
+                f6Desc: "Projekt se razvija i testira na vlastitom stacionarnom pčelinjaku u Donjim Dubravama u suradnji s partnerima iz Kine.",
                 hwTitle: "Autorski hardver: od nacrta do gotove pločice",
-                hwDesc: "Matična ploča dizajnirana je u EasyEDA Pro okruženju i objedinjuje ESP32-S3 mikrokontroler s preciznim senzorima težine, temperature, vlage, vibracija i akustike uz solarno napajanje.",
-                capPcbDraft: "Nacrt matične ploče: Shema i raspored vodova na dvoslojnoj tiskanoj pločici dizajniranoj za stabilan terenski rad u pčelinjaku.",
+                hwDesc: "Matična ploča dizajnirana je u EasyEDA Pro okruženju kao dvoslojna tiskana pločica (PCB) prilagođena radu na otvorenom u pčelinjaku.",
+                capPcbDraft: "Nacrt matične ploče: Shema i raspored vodova na dvoslojnoj tiskanoj pločici dizajniranoj za stabilan terenski rad.",
                 capPcbBoard: "HiveSentinel PCB pločica: Integrirani sustav senzora i napajanja namijenjen ranom prepoznavanju predrojnog stanja košnice.",
                 szBadge: "Međunarodna suradnja • Prosinac 2026.",
                 szTitle: "Posjet pogonima PCBWay u Shenzhenu",
@@ -191,9 +247,23 @@
                 heroBadge: "International Research Project",
                 heroTitle: "HiveSentinel",
                 heroSub: "A smart Edge-AI and IoT system for continuous monitoring of bee colonies and early swarm prediction — built around a custom PCB and international collaboration with technology partners in Shenzhen.",
+                aboutTitle: "Project Goal: Early Swarm Detection",
+                aboutDesc: "Natural bee swarming is one of the biggest challenges in modern beekeeping. While a standard hive scale tracks weight and nectar flow, HiveSentinel goes further by combining multi-sensor data in real time to detect early acoustic, vibration, and thermal changes before a colony prepares to swarm.",
+                f1Title: "ESP32-S3 & Edge-AI",
+                f1Desc: "Capable microcontroller for local on-device signal processing and low-power field operation.",
+                f2Title: "Precision Weighing",
+                f2Desc: "24-bit ADC (HX711) and load cells for continuous monitoring of hive weight and foraging dynamics.",
+                f3Title: "Hive Microclimate",
+                f3Desc: "Temperature and humidity sensors (DS18B20, SHT40, BME280) to monitor brood nest conditions.",
+                f4Title: "Acoustics & Vibration",
+                f4Desc: "Vibration sensor (LIS3DHH) and microphone preamplifier (MAX4466) to detect shifts in colony sound.",
+                f5Title: "Solar Power",
+                f5Desc: "Integrated battery charging circuitry for autonomous year-round operation off the grid.",
+                f6Title: "Open Research",
+                f6Desc: "Developed and tested at our stationary apiary in Donje Dubrave in collaboration with partners in China.",
                 hwTitle: "Custom Hardware: From Schematic to Finished Board",
-                hwDesc: "The mainboard is designed in EasyEDA Pro and integrates an ESP32-S3 microcontroller with precision weight, temperature, humidity, vibration, and acoustic sensors with solar power management.",
-                capPcbDraft: "Mainboard Design: Schematic and two-layer PCB layout engineered for reliable field operation in the apiary.",
+                hwDesc: "The mainboard is designed in EasyEDA Pro as a two-layer PCB engineered for outdoor apiary operation.",
+                capPcbDraft: "Mainboard Design: Schematic and two-layer PCB layout engineered for reliable field operation.",
                 capPcbBoard: "HiveSentinel PCB: Integrated sensor and power platform aimed at early detection of pre-swarming hive behavior.",
                 szBadge: "International Collaboration • December 2026",
                 szTitle: "Visiting PCBWay Facilities in Shenzhen",
