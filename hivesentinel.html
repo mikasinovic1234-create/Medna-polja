@@ -1,257 +1,294 @@
 <!DOCTYPE html>
 <html lang="hr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HiveSentinel | Boško Mikašinović, prof.</title>
-  <style>
-    :root {
-      --bg-dark: #102a20;
-      --bg-light: #f6f8f7;
-      --card-bg: #ffffff;
-      --accent: #d49b35;
-      --text-main: #1c2823;
-      --text-muted: #52625b;
-      --border: #dce3df;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiveSentinel — Međunarodni istraživački projekt | Medna polja i vrtovi</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-light);
-      color: var(--text-main);
-      line-height: 1.6;
-    }
+    <!-- SEO i Open Graph oznake -->
+    <meta name="description" content="HiveSentinel – pametni Edge-AI i IoT sustav za nadzor košnica i rano predviđanje rojenja pčela. Autorska PCB pločica i suradnja s PCBWay u Shenzhenu.">
+    <meta name="keywords" content="HiveSentinel, pametno pčelarstvo, rano rojenje, PCBWay, Shenzhen, IoT pčelarstvo, Edge AI, Boško Mikašinović">
+    <meta name="author" content="Boško Mikašinović">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="HiveSentinel — Pametno pčelarstvo i Edge-AI">
+    <meta property="og:description" content="Od autorske tiskane pločice (PCB) do suradnje s tehnološkim partnerima u Shenzhenu za rano predviđanje rojenja pčela.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mikasinovic1234-create.github.io/Medna-polja/hivesentinel.html">
 
-    header {
-      background: var(--bg-dark);
-      color: #fff;
-      padding: 1rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .brand {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      text-decoration: none;
-    }
-    .brand span { color: var(--accent); }
-    nav { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-    nav a { color: #dce5e1; text-decoration: none; font-size: 0.95rem; }
-    nav a:hover { color: var(--accent); }
-    .lang-switch {
-      display: flex;
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: #dce5e1;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #102a20;
-    }
-
-    .sub-hero {
-      background: var(--bg-dark);
-      color: #fff;
-      padding: 3.5rem 2rem;
-      text-align: center;
-    }
-    .sub-hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
-    .sub-hero p { color: #cbd7d2; max-width: 680px; margin: 0 auto; }
-
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 3rem 2rem;
-    }
-
-    .preview-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 2.5rem;
-      text-align: center;
-    }
-    .preview-card img {
-      max-width: 100%;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto;
-    }
-    .preview-caption {
-      margin-top: 0.75rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.6rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-    .card-icon {
-      font-size: 1.6rem;
-      margin-bottom: 0.6rem;
-      display: block;
-    }
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.5rem;
-      color: var(--bg-dark);
-    }
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    footer {
-      background: var(--bg-dark);
-      color: #cbd7d2;
-      text-align: center;
-      padding: 1.75rem 2rem;
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-  </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background: #050b18;
+            color: #f8fafc;
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">Boško Mikašinović, <span>prof.</span></a>
-      <nav>
-        <a href="index.html" data-hr="Naslovnica" data-en="Home">Naslovnica</a>
-        <a href="hivesentinel.html" style="color: #d49b35;">HiveSentinel</a>
-        <a href="mailto:bosmika49@gmail.com" data-hr="Kontakt" data-en="Contact">Kontakt</a>
-        <div class="lang-switch">
-          <button class="lang-btn active" onclick="setLang('hr')">HR</button>
-          <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <!-- Zaglavlje -->
+    <header class="bg-slate-900/90 border-b border-sky-400/20 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
+            <a href="index.html" class="flex items-center gap-2 text-amber-300 font-black text-base sm:text-lg tracking-tight">
+                <span>🐝</span>
+                <span>Medna polja i vrtovi</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center rounded-xl bg-slate-800 border border-sky-400/30 p-0.5 text-xs font-bold">
+                    <button id="btnHR" onclick="setLang('hr')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">HR</button>
+                    <button id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition">EN</button>
+                </div>
+                <a href="index.html" data-i18n="navHome"
+                   class="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 hover:bg-sky-500/30 font-bold text-xs transition">
+                    ← Naslovnica
+                </a>
+                <a href="https://www.youtube.com/@b.m.-ez1xw" target="_blank" rel="noopener noreferrer"
+                   class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition shrink-0">
+                    YouTube ▶
+                </a>
+            </div>
         </div>
-      </nav>
-    </div>
-  </header>
+    </header>
 
-  <section class="sub-hero">
-    <h1>HiveSentinel</h1>
-    <p data-hr="Vlastiti Edge-AI hardverski sustav za kontinuirano praćenje stanja zajednice i rano prepoznavanje promjena."
-       data-en="Custom Edge-AI hardware system for continuous colony monitoring and early detection of behavioral changes.">
-      Vlastiti Edge-AI hardverski sustav za kontinuirano praćenje stanja zajednice i rano prepoznavanje promjena.
-    </p>
-  </section>
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-10 flex-1 w-full">
 
-  <main class="container">
-    <div class="preview-card">
-      <img src="nacrt-logo1.jpg" alt="HiveSentinel nacrt pločice sa zaštitnim logom" />
-      <p class="preview-caption"
-         data-hr="Zaštićeni prikaz vlastitog dizajna tiskane pločice — © Boško Mikašinović, Medna polja i vrtovi"
-         data-en="Protected view of the custom PCB design — © Boško Mikašinović, Medna polja i vrtovi">
-        Zaštićeni prikaz vlastitog dizajna tiskane pločice — © Boško Mikašinović, Medna polja i vrtovi
-      </p>
-    </div>
+        <!-- 1. SEKCIJA: Uvod u projekt -->
+        <section class="space-y-4">
+            <span data-i18n="heroBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                Međunarodni istraživački projekt
+            </span>
+            <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                HiveSentinel
+            </h1>
+            <p data-i18n="heroSub" class="text-sm sm:text-lg text-sky-100/85 leading-relaxed max-w-3xl">
+                Pametni Edge-AI i IoT sustav za kontinuirani nadzor pčelinjih zajednica i rano predviđanje rojenja — razvijen na temelju vlastite tiskane pločice (PCB) i međunarodne suradnje s tehnološkim partnerima u Shenzhenu.
+            </p>
+        </section>
 
-    <div class="cards-grid">
-      <div class="card">
-        <span class="card-icon">🧠</span>
-        <h3 data-hr="Edge-AI obrada" data-en="Edge-AI Processing">Edge-AI obrada</h3>
-        <p data-hr="Napredni sustav za lokalnu obradu signala iz košnice i nisku potrošnju energije na terenu."
-           data-en="Advanced system for local signal processing inside the hive with low power consumption in the field.">
-          Napredni sustav za lokalnu obradu signala iz košnice i nisku potrošnju energije na terenu.
-        </p>
-      </div>
+        <!-- 2. SEKCIJA: O projektu i tehničke značajke -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/25 space-y-6">
+            <div class="space-y-2">
+                <h2 data-i18n="aboutTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                    Cilj projekta: rano prepoznavanje rojenja
+                </h2>
+                <p data-i18n="aboutDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                    Prirodno rojenje pčela jedna je od najvećih nepoznanica u modernom pčelarstvu. Dok klasična pčelarska vaga pokazuje promjene težine i unos nektara, HiveSentinel ide korak dalje: kombinira podatke više senzora u stvarnom vremenu kako bi prepoznao rane akustične, vibracijske i toplinske promjene u košnici prije nego što pčelinje društvo krene u rojenje.
+                </p>
+            </div>
 
-      <div class="card">
-        <span class="card-icon">⚖️</span>
-        <h3 data-hr="Precizno vaganje" data-en="Precision Weighing">Precizno vaganje</h3>
-        <p data-hr="Višetočkovno mjerenje za kontinuirano praćenje težine košnice i dinamike unosa."
-           data-en="Multi-point measurement for continuous tracking of hive weight and nectar flow dynamics.">
-          Višetočkovno mjerenje za kontinuirano praćenje težine košnice i dinamike unosa.
-        </p>
-      </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🧠</p>
+                    <h3 data-i18n="f1Title" class="font-bold text-amber-300 text-sm">Edge-AI obrada</h3>
+                    <p data-i18n="f1Desc" class="text-xs text-slate-300 leading-relaxed">Napredni sustav za lokalnu obradu signala iz košnice i nisku potrošnju energije na terenu.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">⚖️</p>
+                    <h3 data-i18n="f2Title" class="font-bold text-amber-300 text-sm">Precizno vaganje</h3>
+                    <p data-i18n="f2Desc" class="text-xs text-slate-300 leading-relaxed">Višetočkovno mjerenje za kontinuirano praćenje težine košnice i dinamike unosa.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🌡️</p>
+                    <h3 data-i18n="f3Title" class="font-bold text-amber-300 text-sm">Klima u košnici</h3>
+                    <p data-i18n="f3Desc" class="text-xs text-slate-300 leading-relaxed">Kontinuirano praćenje temperature i vlage za analizu mikroklimatskih uvjeta legla.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🎤</p>
+                    <h3 data-i18n="f4Title" class="font-bold text-amber-300 text-sm">Akustika i vibracije</h3>
+                    <p data-i18n="f4Desc" class="text-xs text-slate-300 leading-relaxed">Sustav za praćenje vibracija i zvuka zajednice radi ranog prepoznavanja promjena.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">☀️</p>
+                    <h3 data-i18n="f5Title" class="font-bold text-amber-300 text-sm">Solarno napajanje</h3>
+                    <p data-i18n="f5Desc" class="text-xs text-slate-300 leading-relaxed">Integrirani sustav punjenja baterija za autonoman cjelogodišnji rad bez potrebe za mrežnim napajanjem.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-800/70 border border-amber-400/20 space-y-1.5">
+                    <p class="text-lg">🌍</p>
+                    <h3 data-i18n="f6Title" class="font-bold text-amber-300 text-sm">Otvoreno istraživanje</h3>
+                    <p data-i18n="f6Desc" class="text-xs text-slate-300 leading-relaxed">Projekt se razvija i testira na vlastitom stacionarnom pčelinjaku u suradnji s partnerima iz Kine.</p>
+                </div>
+            </div>
+        </section>
 
-      <div class="card">
-        <span class="card-icon">🌡️</span>
-        <h3 data-hr="Klima u košnici" data-en="Hive Microclimate">Klima u košnici</h3>
-        <p data-hr="Kontinuirano praćenje temperature i vlage za analizu mikroklimatskih uvjeta legla."
-           data-en="Continuous temperature and humidity monitoring to analyze brood microclimate conditions.">
-          Kontinuirano praćenje temperature i vlage za analizu mikroklimatskih uvjeta legla.
-        </p>
-      </div>
+        <!-- 3. SEKCIJA: Nacrt matične ploče i autorska PCB pločica -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl space-y-6">
+            <div class="space-y-2">
+                <h2 data-i18n="hwTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                    Autorski hardver: od nacrta do gotove pločice
+                </h2>
+                <p data-i18n="hwDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
+                    Matična ploča dizajnirana je u EasyEDA Pro okruženju kao dvoslojna tiskana pločica (PCB) prilagođena radu na otvorenom u pčelinjaku.
+                </p>
+            </div>
 
-      <div class="card">
-        <span class="card-icon">🎤</span>
-        <h3 data-hr="Akustika i vibracije" data-en="Acoustics &amp; Vibration">Akustika i vibracije</h3>
-        <p data-hr="Sustav za praćenje vibracija i zvuka zajednice radi ranog prepoznavanja promjena."
-           data-en="Vibration and colony sound monitoring for early detection of behavioral changes.">
-          Sustav za praćenje vibracija i zvuka zajednice radi ranog prepoznavanja promjena.
-        </p>
-      </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
+                    <img src="nacrt-logo1.jpg" alt="Nacrt matične ploče HiveSentinel"
+                         class="w-full h-64 sm:h-72 object-contain bg-slate-950 p-2 block">
+                    <figcaption data-i18n="capPcbDraft" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+                        <strong class="text-amber-300">Nacrt matične ploče:</strong> Shema i raspored vodova na dvoslojnoj tiskanoj pločici dizajniranoj za stabilan terenski rad.
+                    </figcaption>
+                </figure>
 
-      <div class="card">
-        <span class="card-icon">☀️</span>
-        <h3 data-hr="Solarno napajanje" data-en="Solar Power">Solarno napajanje</h3>
-        <p data-hr="Integrirani sustav punjenja baterija za autonoman cjelogodišnji rad bez potrebe za mrežnim napajanjem."
-           data-en="Integrated battery charging system for autonomous year-round operation without grid power.">
-          Integrirani sustav punjenja baterija za autonoman cjelogodišnji rad bez potrebe za mrežnim napajanjem.
-        </p>
-      </div>
+                <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
+                    <img src="plocica-logo1.jpg" alt="HiveSentinel autorska PCB pločica"
+                         class="w-full h-64 sm:h-72 object-cover object-center block">
+                    <figcaption data-i18n="capPcbBoard" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+                        <strong class="text-amber-300">HiveSentinel PCB pločica:</strong> Integrirani sustav senzora i napajanja namijenjen ranom prepoznavanju predrojnog stanja košnice.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
 
-      <div class="card">
-        <span class="card-icon">🌍</span>
-        <h3 data-hr="Otvoreno istraživanje" data-en="Open Research">Otvoreno istraživanje</h3>
-        <p data-hr="Projekt se razvija i testira na vlastitom stacionarnom pčelinjaku u suradnji s partnerima iz Kine."
-           data-en="Developed and tested in a stationary apiary in collaboration with hardware partners from China.">
-          Projekt se razvija i testira na vlastitom stacionarnom pčelinjaku u suradnji s partnerima iz Kine.
-        </p>
-      </div>
-    </div>
-  </main>
+        <!-- 4. SEKCIJA: Posjet pogonima PCBWay u Shenzhenu -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-sky-950/70 border border-amber-400/35 shadow-xl space-y-6">
+            <div class="space-y-2">
+                <span data-i18n="szBadge" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-wider">
+                    Međunarodna suradnja • Prosinac 2026.
+                </span>
+                <h2 data-i18n="szTitle" class="text-2xl sm:text-3xl font-extrabold text-white">
+                    Posjet pogonima PCBWay u Shenzhenu
+                </h2>
+                <p data-i18n="szDesc" class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
+                    Tijekom posjeta Kini obišli smo proizvodne linije za tiskane pločice (PCB) i SMT montažu, te održali radni sastanak i intervju s timom tvrtke PCBWay o izradi prototipova za projekt HiveSentinel.
+                </p>
+            </div>
 
-  <footer>
-    <p>
-      <span data-hr="Kontakt za suradnje:" data-en="Collaboration inquiries:">Kontakt za suradnje:</span>
-      <a href="mailto:bosmika49@gmail.com">bosmika49@gmail.com</a> &nbsp;|&nbsp;
-      © 2026 Boško Mikašinović, Medna polja i vrtovi
-    </p>
-  </footer>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Slika 1: Pogon u odijelima (shenzhen.jpg - malo s) -->
+                <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
+                    <img src="shenzhen.jpg" alt="Obilazak PCBWay proizvodnog pogona u Shenzhenu u zaštitnoj odjeći"
+                         class="w-full h-64 sm:h-72 object-cover object-center block">
+                    <figcaption data-i18n="capSzFactory" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+                        <strong class="text-amber-300">Obilazak proizvodnje:</strong> Boško Mikašinović s predstavnicima tvrtke PCBWay u zaštitnim antistatičkim odijelima tijekom posjeta tvornici u Shenzhenu.
+                    </figcaption>
+                </figure>
 
-  <script>
-    function setLang(lang) {
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
-      });
-      document.querySelectorAll('[data-hr]').forEach(el => {
-        el.innerHTML = el.getAttribute('data-' + lang);
-      });
-    }
-  </script>
+                <!-- Slika 2: Sastanak / Intervju (Shenzhen-sastanak.jpg - veliko S) -->
+                <figure class="rounded-2xl overflow-hidden border border-amber-300/30 bg-slate-950/60 flex flex-col">
+                    <img src="Shenzhen-sastanak.jpg" alt="Radni sastanak i intervju u uredu PCBWay u Shenzhenu"
+                         class="w-full h-64 sm:h-72 object-cover object-center block">
+                    <figcaption data-i18n="capSzMeeting" class="p-4 text-xs sm:text-sm text-sky-100/90 leading-relaxed">
+                        <strong class="text-amber-300">Sastanak i intervju:</strong> Razgovor s timom tvrtke PCBWay u njihovom sjedištu u Shenzhenu uz predstavljene prototipove elektroničkih pločica za HiveSentinel.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- 5. SEKCIJA: Kontakt i povratak -->
+        <section class="p-6 sm:p-8 rounded-3xl bg-slate-900/90 border border-sky-400/25 text-center space-y-4">
+            <h2 data-i18n="ctaTitle" class="text-2xl font-extrabold text-white">
+                Zanima vas suradnja ili tehnički detalji?
+            </h2>
+            <p data-i18n="ctaText" class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto">
+                Javite nam se za više informacija o projektu HiveSentinel, budućim testiranjima na pčelinjaku ili medijskoj suradnji.
+            </p>
+            <div class="pt-2 flex justify-center flex-wrap gap-3">
+                <a href="mailto:bosmika49@gmail.com"
+                   class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
+                    ✉️ bosmika49@gmail.com
+                </a>
+                <a href="index.html" data-i18n="ctaBack"
+                   class="px-5 py-3 rounded-xl bg-sky-500/20 border border-sky-400/40 hover:bg-sky-500/30 text-sky-200 font-extrabold text-xs sm:text-sm transition">
+                    ← Povratak na naslovnicu
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Podnožje -->
+    <footer class="border-t border-sky-400/15 bg-slate-950/80 py-6 text-center text-xs text-sky-200/60 mt-10">
+        <p>© 2026 Medna polja i vrtovi • Boško Mikašinović, prof.</p>
+    </footer>
+
+    <script>
+        const i18n = {
+            hr: {
+                navHome: "← Naslovnica",
+                heroBadge: "Međunarodni istraživački projekt",
+                heroTitle: "HiveSentinel",
+                heroSub: "Pametni Edge-AI i IoT sustav za kontinuirani nadzor pčelinjih zajednica i rano predviđanje rojenja — razvijen na temelju vlastite tiskane pločice (PCB) i međunarodne suradnje s tehnološkim partnerima u Shenzhenu.",
+                aboutTitle: "Cilj projekta: rano prepoznavanje rojenja",
+                aboutDesc: "Prirodno rojenje pčela jedna je od najvećih nepoznanica u modernom pčelarstvu. Dok klasična pčelarska vaga pokazuje promjene težine i unos nektara, HiveSentinel ide korak dalje: kombinira podatke više senzora u stvarnom vremenu kako bi prepoznao rane akustične, vibracijske i toplinske promjene u košnici prije nego što pčelinje društvo krene u rojenje.",
+                f1Title: "Edge-AI obrada",
+                f1Desc: "Napredni sustav za lokalnu obradu signala iz košnice i nisku potrošnju energije na terenu.",
+                f2Title: "Precizno vaganje",
+                f2Desc: "Višetočkovno mjerenje za kontinuirano praćenje težine košnice i dinamike unosa.",
+                f3Title: "Klima u košnici",
+                f3Desc: "Kontinuirano praćenje temperature i vlage za analizu mikroklimatskih uvjeta legla.",
+                f4Title: "Akustika i vibracije",
+                f4Desc: "Sustav za praćenje vibracija i zvuka zajednice radi ranog prepoznavanja promjena.",
+                f5Title: "Solarno napajanje",
+                f5Desc: "Integrirani sustav punjenja baterija za autonoman cjelogodišnji rad bez potrebe za mrežnim napajanjem.",
+                f6Title: "Otvoreno istraživanje",
+                f6Desc: "Projekt se razvija i testira na vlastitom stacionarnom pčelinjaku u suradnji s partnerima iz Kine.",
+                hwTitle: "Autorski hardver: od nacrta do gotove pločice",
+                hwDesc: "Matična ploča dizajnirana je u EasyEDA Pro okruženju kao dvoslojna tiskana pločica (PCB) prilagođena radu na otvorenom u pčelinjaku.",
+                capPcbDraft: "Nacrt matične ploče: Shema i raspored vodova na dvoslojnoj tiskanoj pločici dizajniranoj za stabilan terenski rad.",
+                capPcbBoard: "HiveSentinel PCB pločica: Integrirani sustav senzora i napajanja namijenjen ranom prepoznavanju predrojnog stanja košnice.",
+                szBadge: "Međunarodna suradnja • Prosinac 2026.",
+                szTitle: "Posjet pogonima PCBWay u Shenzhenu",
+                szDesc: "Tijekom posjeta Kini obišli smo proizvodne linije za tiskane pločice (PCB) i SMT montažu, te održali radni sastanak i intervju s timom tvrtke PCBWay o izradi prototipova za projekt HiveSentinel.",
+                capSzFactory: "Obilazak proizvodnje: Boško Mikašinović s predstavnicima tvrtke PCBWay u zaštitnim antistatičkim odijelima tijekom posjeta tvornici u Shenzhenu.",
+                capSzMeeting: "Sastanak i intervju: Razgovor s timom tvrtke PCBWay u njihovom sjedištu u Shenzhenu uz predstavljene prototipove elektroničkih pločica za HiveSentinel.",
+                ctaTitle: "Zanima vas suradnja ili tehnički detalji?",
+                ctaText: "Javite nam se za više informacija o projektu HiveSentinel, budućim testiranjima na pčelinjaku ili medijskoj suradnji.",
+                ctaBack: "← Povratak na naslovnicu"
+            },
+            en: {
+                navHome: "← Home",
+                heroBadge: "International Research Project",
+                heroTitle: "HiveSentinel",
+                heroSub: "A smart Edge-AI and IoT system for continuous monitoring of bee colonies and early swarm prediction — built around a custom PCB and international collaboration with technology partners in Shenzhen.",
+                aboutTitle: "Project Goal: Early Swarm Detection",
+                aboutDesc: "Natural bee swarming is one of the biggest challenges in modern beekeeping. While a standard hive scale tracks weight and nectar flow, HiveSentinel goes further by combining multi-sensor data in real time to detect early acoustic, vibration, and thermal changes before a colony prepares to swarm.",
+                f1Title: "Edge-AI Processing",
+                f1Desc: "Advanced system for local signal processing inside the hive with low power consumption in the field.",
+                f2Title: "Precision Weighing",
+                f2Desc: "Multi-point measurement for continuous tracking of hive weight and foraging dynamics.",
+                f3Title: "Hive Microclimate",
+                f3Desc: "Continuous temperature and humidity monitoring to analyze brood microclimate conditions.",
+                f4Title: "Acoustics & Vibration",
+                f4Desc: "Vibration and colony sound monitoring for early detection of behavioral changes.",
+                f5Title: "Solar Power",
+                f5Desc: "Integrated battery charging circuitry for autonomous year-round operation off the grid.",
+                f6Title: "Open Research",
+                f6Desc: "Developed and tested at our stationary apiary in collaboration with partners in China.",
+                hwTitle: "Custom Hardware: From Schematic to Finished Board",
+                hwDesc: "The mainboard is designed in EasyEDA Pro as a two-layer PCB engineered for outdoor apiary operation.",
+                capPcbDraft: "Mainboard Design: Schematic and two-layer PCB layout engineered for reliable field operation.",
+                capPcbBoard: "HiveSentinel PCB: Integrated sensor and power platform aimed at early detection of pre-swarming hive behavior.",
+                szBadge: "International Collaboration • December 2026",
+                szTitle: "Visiting PCBWay Facilities in Shenzhen",
+                szDesc: "During the visit to China, we toured the PCB and SMT assembly production lines and held a working meeting and interview with the PCBWay team regarding prototype manufacturing for HiveSentinel.",
+                capSzFactory: "Factory Tour: Boško Mikašinović with PCBWay representatives in ESD-safe protective suits during the factory visit in Shenzhen.",
+                capSzMeeting: "Meeting & Interview: Discussion with the PCBWay team at their Shenzhen headquarters alongside the presented HiveSentinel electronic prototypes.",
+                ctaTitle: "Interested in collaboration or technical details?",
+                ctaText: "Contact us for more information about the HiveSentinel project, upcoming apiary field tests, or media collaboration.",
+                ctaBack: "← Back to Home"
+            }
+        };
+
+        function setLang(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.textContent = i18n[lang][key];
+            });
+            document.getElementById('btnHR').className = lang === 'hr'
+                ? 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition'
+                : 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
+            document.getElementById('btnEN').className = lang === 'en'
+                ? 'px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition'
+                : 'px-2.5 py-1 rounded-lg text-sky-200 hover:text-white transition';
+            document.documentElement.lang = lang;
+        }
+    </script>
 </body>
 </html>
